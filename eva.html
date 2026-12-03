@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/eva.css">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 </head>
 <body class="page-eva">
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -36,107 +37,60 @@
   </header>
 
   <main id="contenu">
-    <!-- Bandeau de statut -->
-    <section class="eva-hero" aria-labelledby="eva-titre">
-      <span class="forme f-moyen" aria-hidden="true"></span>
-      <div class="wrap">
-        <p class="eyebrow">Sortie extravéhiculaire · Kepler-452c</p>
-        <h1 id="eva-titre" class="chrome">exploration du secteur 7</h1>
+    <article class="live" aria-labelledby="eva-titre">
+      <header class="live-head wrap-live">
+        <p class="live-kicker">
+          <strong id="eva-badge" class="live-badge" data-statut="en-cours">En direct</strong>
+          <span>Kepler-452c · Sortie extravéhiculaire</span>
+        </p>
+        <h1 id="eva-titre">EVA en direct : exploration du secteur 7</h1>
+      </header>
 
-        <div class="eva-hud">
-          <div class="hud-cell hud-status">
-            <span class="hud-label">Statut</span>
-            <strong id="eva-statut" class="eva-statut" data-statut="en-cours" role="status">EVA en cours</strong>
-          </div>
-          <div class="hud-cell">
-            <span class="hud-label">Équipe</span>
-            <strong id="eva-equipe">Laurent et Wong</strong>
-          </div>
-          <div class="hud-cell">
-            <span class="hud-label">Zone</span>
-            <strong id="eva-zone">Secteur 7</strong>
-          </div>
-          <div class="hud-cell">
-            <span class="hud-label">Dernière transmission</span>
-            <strong id="eva-derniere">—</strong>
-          </div>
+      <div class="wrap-live live-grid">
+        <aside class="live-side">
+          <!-- 1. Statut -->
+          <section class="side-block" aria-labelledby="statut-titre">
+            <h2 id="statut-titre" class="side-title">Statut de l'EVA</h2>
+            <p id="eva-statut" class="eva-statut" data-statut="en-cours" role="status">En cours</p>
+            <p class="side-meta">Équipe : <span id="eva-equipe">Laurent et Wong</span></p>
+          </section>
+
+          <!-- 3. Carte -->
+          <section class="side-block" aria-labelledby="carte-titre">
+            <h2 id="carte-titre" class="side-title">Localisation · secteur 7</h2>
+            <figure class="carte">
+              <svg viewBox="0 0 320 240" role="img" aria-labelledby="carte-desc">
+                <desc id="carte-desc">Carte du secteur 7 : l'équipe EVA et la formation cristalline repérée à environ 200 mètres.</desc>
+                <rect class="carte-secteur" x="8" y="8" width="304" height="224"/>
+                <text class="carte-nom" x="20" y="30">SECTEUR 7</text>
+                <line class="carte-dist" x1="80" y1="180" x2="240" y2="80"/>
+                <text class="carte-dist-txt" x="172" y="146">≈ 200 m</text>
+                <g transform="translate(80 180)"><circle class="carte-equipe" r="7"/><text class="carte-lab" x="0" y="26" text-anchor="middle">Équipe EVA</text></g>
+                <g transform="translate(240 80)"><path class="carte-objet" d="M0 -10L7 0L0 10L-7 0Z"/><text class="carte-lab" x="0" y="-18" text-anchor="middle">Formation cristalline</text></g>
+              </svg>
+              <figcaption>Position au moment du repérage. Schéma : seule la distance d'environ 200 m a été communiquée.</figcaption>
+            </figure>
+          </section>
+        </aside>
+
+        <div class="live-main">
+          <!-- 2. Fil horodaté -->
+          <section aria-labelledby="fil-titre">
+            <h2 id="fil-titre" class="main-title">Fil des mises à jour</h2>
+            <ol class="live-feed" id="eva-feed"></ol>
+          </section>
+
+          <!-- 4. Images et données -->
+          <section class="live-donnees" id="donnees" aria-labelledby="donnees-titre">
+            <h2 id="donnees-titre" class="main-title">Images et données</h2>
+            <p class="live-note">Publiées au fur et à mesure de leur réception.</p>
+            <dl class="live-data" id="eva-data"></dl>
+            <p class="live-vide" id="eva-media-vide">Aucune image reçue pour le moment.</p>
+            <ul class="live-media" id="eva-media"></ul>
+          </section>
         </div>
       </div>
-    </section>
-
-    <!-- Fil + carte -->
-    <section class="section eva-live" aria-label="Suivi en direct">
-      <div class="wrap eva-grid">
-        <div class="eva-feed-col">
-          <div class="eva-col-head">
-            <h2>fil en direct</h2>
-            <span class="live-dot" id="eva-live-dot">en direct</span>
-          </div>
-          <p class="section-lead">Les transmissions de l'équipe, de la plus récente à la plus ancienne, horodatées en UTC quand l'heure est communiquée. Cliquez sur une entrée pour la situer sur le schéma.</p>
-          <ol class="eva-feed" id="eva-feed" reversed></ol>
-        </div>
-
-        <div class="eva-map-col">
-          <div class="eva-col-head">
-            <h2>secteur 7</h2>
-            <span class="hud-label">Schéma hors échelle</span>
-          </div>
-          <figure class="eva-map">
-            <svg id="eva-map" data-etape="formation" viewBox="0 0 600 400" role="img" aria-labelledby="eva-map-desc">
-              <desc id="eva-map-desc">Schéma du secteur 7 : l'équipe approche du secteur, repère un reflet, puis identifie une formation cristalline à environ 200 mètres.</desc>
-              <defs>
-                <pattern id="grid-s" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" class="grid-s"/></pattern>
-              </defs>
-              <rect width="600" height="400" fill="url(#grid-s)"/>
-              <rect class="sector" x="190" y="40" width="380" height="320"/>
-              <text class="sector-label" x="204" y="66">SECTEUR 7</text>
-
-              <path class="route" d="M90 260 L270 260"/>
-              <g class="dist">
-                <path d="M270 260 L450 150"/>
-                <text x="372" y="196">≈ 200 m</text>
-              </g>
-
-              <g class="step step-approche" transform="translate(90 260)">
-                <circle class="step-dot" r="7"/>
-                <text x="0" y="30" text-anchor="middle">Approche</text>
-              </g>
-              <g class="step step-reperage" transform="translate(270 260)">
-                <circle class="step-dot" r="7"/>
-                <text x="0" y="30" text-anchor="middle">Repérage du reflet</text>
-              </g>
-              <g class="obj" transform="translate(450 150)">
-                <circle class="obj-halo" r="26"/>
-                <path d="M0 -13L9 0L0 13L-9 0Z"/>
-                <text class="obj-reflet" x="0" y="-26" text-anchor="middle">Reflet · non rocheux</text>
-                <text class="obj-formation" x="0" y="-26" text-anchor="middle">Formation cristalline · ≈ 3 m</text>
-              </g>
-              <g class="team-pos">
-                <circle class="team-ping" r="10"/>
-                <circle class="team-dot" r="6"/>
-              </g>
-            </svg>
-            <figcaption>
-              <span><i class="lg lg-team"></i>Équipe EVA</span>
-              <span><i class="lg lg-poi"></i>Objet repéré</span>
-              <span class="fig-note">Positions indicatives : seule la distance de 200 m a été communiquée.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Images et données -->
-    <section class="section section-alt" id="donnees" aria-labelledby="donnees-titre">
-      <div class="wrap">
-        <h2 id="donnees-titre">images &amp; données</h2>
-        <p class="section-lead">Les observations transmises par l'équipe, publiées au fur et à mesure de leur réception.</p>
-        <div class="eva-data" id="eva-data"></div>
-        <h3 class="eva-media-title">Images de la sortie</h3>
-        <p class="eva-media-vide" id="eva-media-vide">Aucune image reçue pour le moment.</p>
-        <ul class="eva-media" id="eva-media"></ul>
-      </div>
-    </section>
+    </article>
   </main>
 
   <footer class="site-footer">

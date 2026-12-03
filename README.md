@@ -23,9 +23,9 @@ Avant validation, conserver les détails sous embargo en dehors des fichiers ser
 
 ## Page EVA en direct
 
-`eva.html` suit la sortie extravéhiculaire du secteur 7 (styles dans `css/eva.css`). Le contenu se règle dans l'objet `EVA` en haut de `js/eva.js` et ne contient que ce que l'équipe a transmis :
+`eva.html` suit la sortie extravéhiculaire du secteur 7 au format « live » de presse (styles dans `css/eva.css`). Le contenu se règle dans l'objet `EVA` en haut de `js/eva.js` et ne contient que ce que l'équipe a transmis :
 
-- `updates` : une entrée par transmission. `heure` (« 14:31 ») reste à `null` tant qu'elle n'a pas été communiquée, la page affiche alors « Heure non communiquée ». `carte` indique l'étape mise en avant sur le schéma (`approche`, `reperage` ou `formation`) ;
+- `updates` : une entrée par transmission. `publie` est la date et l'heure de publication sur le site (« AAAA-MM-JJTHH:MM »), affichée dans le fil ;
 - `donnees` : les observations transmises ;
 - `medias` : les images reçues (`{ src, titre, legende }`). Tant que la liste est vide, la page affiche « Aucune image reçue pour le moment » ;
 - `statut` : passer à `"terminee"` à la fin de la sortie.

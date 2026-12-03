@@ -49,7 +49,7 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .brand { display: flex; gap: 10px; align-items: center; color: var(--c-text); text-decoration: none; }
 .brand span { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-picto { width: 34px; height: 34px; filter: drop-shadow(0 0 6px rgba(232,250,255,.35)); }
-.brand-logo { height: 28px; width: auto; margin-bottom: 3px; }
+.brand-logo { height: 32px; width: auto; flex: none; object-fit: contain; }
 .brand small { color: var(--c-muted); font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
 .nav { display: flex; gap: 24px; }
 .nav a { color: var(--c-text); text-decoration: none; font-weight: 500; }

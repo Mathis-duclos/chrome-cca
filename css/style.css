@@ -154,7 +154,7 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .thumb img { transition: none; } }
 
 /* ===== Intro radar (scroll) ===== */
-.intro { position: relative; height: 560vh; background: #0f1011; }
+.intro { position: relative; height: 560vh; margin-top: -65px; background: #0f1011; }
 .intro-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   background: radial-gradient(ellipse at var(--rx, 62%) var(--ry, 50%), rgba(232,250,255,.07), transparent 55%), #0f1011; }
 .world { position: absolute; inset: 0; width: 100%; height: 100%; }

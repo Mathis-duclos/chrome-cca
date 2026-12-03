@@ -209,10 +209,26 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .intro-steps li.on { background: var(--c-ice); }
 
 @media (max-width: 760px) {
-  .panel, .panel-hero { left: 20px; right: 20px; width: auto; top: auto; bottom: 6vh; transform: none; }
-  .panel-hero h1 { font-size: 2.3rem; }
+  /* Radar en haut (≈ 45 % de l'écran), texte en bas, sans chevauchement */
+  .panel, .panel-hero { left: 20px; right: 28px; width: auto; top: calc(64px + (100% - 64px) * .5); bottom: auto; transform: none; }
+  .panel .eyebrow { font-size: .65rem; margin: 0 0 .5em; }
+  .panel-hero h1 { font-size: clamp(1.45rem, 7.4vw, 2.2rem); margin-bottom: .6em; }
   .panel-hero .lead { display: none; }
-  .big { font-size: 5.5rem; }
-  .intro-steps { right: 10px; }
+  .hero-cta { gap: 8px; margin: 0; }
+  .hero-cta .btn { padding: 9px 16px; font-size: .85rem; }
+  .scroll-hint { margin-top: 14px; font-size: .62rem; }
+  .big { font-size: clamp(3.2rem, 19vw, 5rem); }
+  .big-sub { font-size: .9rem; margin: .3em 0 .6em; }
+  .crew-list { font-size: .8rem; gap: 2px 12px; }
+  .live { font-size: clamp(.85rem, 4.6vw, 1.1rem); }
+  .live-dot { display: block; margin: 6px 0 0; }
+  .ring-label { left: 0; top: calc(var(--R) + 10px); transform: translateX(-50%); font-size: .6rem; }
+  .blip-label, .wlabel { font-size: .8rem; }
+  .intro-steps { right: 10px; top: auto; bottom: 20px; transform: none; }
+}
+@media (max-width: 360px) {
+  .brand small { display: none; }
+  .wrap { padding: 0 16px; }
+  .panel, .panel-hero { left: 16px; right: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .sweep, .ping, .blip, .crew-dots i.on, .live-dot::before { animation: none; } }

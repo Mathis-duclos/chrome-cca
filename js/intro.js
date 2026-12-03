@@ -66,8 +66,8 @@
     W = sticky.clientWidth; H = sticky.clientHeight;
     const mobile = W < 760;
     CX = mobile ? W / 2 : W * 0.64;
-    CY = mobile ? H * 0.34 : H / 2;
-    R = mobile ? Math.min(W * 0.44, H * 0.3) : Math.min(W * 0.3, H * 0.42);
+    CY = mobile ? 64 + (H - 64) * 0.24 : H / 2;
+    R = mobile ? Math.min(W * 0.36, (H - 64) * 0.19) : Math.min(W * 0.3, H * 0.42);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     radar.style.setProperty('--cx', CX + 'px');
     radar.style.setProperty('--cy', CY + 'px');

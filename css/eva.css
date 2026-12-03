@@ -31,18 +31,56 @@
 .eva-statut[data-statut="terminee"] { color: var(--c-muted); }
 .eva-statut[data-statut="terminee"]::before { background: var(--c-muted); }
 
-/* Carte */
-.carte { margin: 0; }
-.carte svg { display: block; width: 100%; height: auto; background: #101213; }
-.carte-secteur { fill: rgba(232,250,255,.03); stroke: rgba(232,250,255,.45); stroke-width: 1.5; stroke-dasharray: 6 5; }
-.carte-nom, .carte-lab, .carte-dist-txt { font: 600 11px var(--font-body); letter-spacing: .08em; }
-.carte-nom { fill: var(--c-muted); }
-.carte-lab { fill: var(--c-text); }
-.carte-dist { stroke: #e7be78; stroke-width: 1.5; stroke-dasharray: 5 4; }
-.carte-dist-txt { fill: #e7be78; }
-.carte-equipe { fill: #87e0a6; stroke: #101213; stroke-width: 2; }
-.carte-objet { fill: #8ff0d8; }
-.carte figcaption { margin-top: 8px; font-size: .75rem; color: var(--c-muted); font-style: italic; }
+/* Carte interactive du secteur 7 */
+.carte-eva { margin-bottom: 48px; }
+.carte-eva-grille { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; align-items: start; }
+.carte-plan { margin: 0; border: 1px solid var(--c-border); }
+.carte-leaflet { height: 460px; background: #0d0f10; font: inherit; }
+
+/* Parcours */
+.parcours { fill: none; stroke: var(--c-ice); stroke-width: 3; stroke-linejoin: round; }
+.parcours-suite { fill: none; stroke: var(--c-ice); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .7; }
+
+/* Marqueurs */
+.m-etape { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #121415; border: 2px solid var(--c-ice); color: var(--c-ice); font: 700 12px var(--font-body); }
+.leaflet-marker-icon:hover .m-etape, .leaflet-marker-icon:focus .m-etape { background: var(--c-ice); color: #121415; }
+.m-poi { display: block; width: 16px; height: 16px; margin: 3px; background: #121415; border: 2px solid #e7be78; transform: rotate(45deg); }
+.leaflet-marker-icon:hover .m-poi, .leaflet-marker-icon:focus .m-poi { background: #e7be78; }
+.m-label { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 4px; white-space: nowrap; font: 600 12px var(--font-body); color: #e7be78; }
+.m-equipe { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #87e0a6; }
+.m-equipe::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #87e0a6; animation: onde 2s ease-out infinite; }
+.m-label-poi { left: auto; right: 0; transform: none; }
+.m-label-equipe { top: 100%; bottom: auto; margin: 4px 0 0; color: #87e0a6; }
+@keyframes onde { from { transform: scale(1); opacity: .8; } to { transform: scale(1.8); opacity: 0; } }
+
+/* Contrôles et fiches Leaflet aux couleurs du site */
+.carte-leaflet .leaflet-bar a { background: var(--c-bg-alt); color: var(--c-text); border-color: var(--c-border); }
+.carte-leaflet .leaflet-bar a:hover { background: var(--c-surface); }
+.carte-btn { padding: 6px 12px; background: var(--c-bg-alt); color: var(--c-text); border: 1px solid var(--c-border); border-radius: 4px; font: 600 .8rem var(--font-body); cursor: pointer; }
+.carte-btn:hover { background: var(--c-surface); }
+.carte-leaflet .leaflet-popup-content-wrapper, .carte-leaflet .leaflet-popup-tip { background: var(--c-bg-alt); color: var(--c-text); border-radius: 0; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+.carte-leaflet .leaflet-popup-content-wrapper { border-top: 3px solid var(--c-ice); }
+.carte-leaflet .leaflet-popup-content { margin: 14px 16px; max-width: 260px; }
+.carte-leaflet .leaflet-popup-content h3 { margin: 0 0 6px; font-size: 1rem; }
+.carte-leaflet .leaflet-popup-content p, .carte-leaflet .leaflet-popup-content ul { margin: 0 0 6px; font: 400 .9rem/1.5 var(--serif); }
+.carte-leaflet .leaflet-popup-content ul { padding-left: 16px; }
+.carte-leaflet .popup-type { font: 600 .68rem var(--font-body) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); }
+.carte-leaflet .popup-ici { color: #87e0a6; }
+.carte-leaflet a.leaflet-popup-close-button { color: var(--c-muted); }
+
+.carte-plan figcaption { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 14px; border-top: 1px solid var(--c-border); font-size: .78rem; color: var(--c-muted); }
+.carte-note { flex-basis: 100%; }
+.cle { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+.cle-equipe { border: 2px solid #87e0a6; border-radius: 50%; }
+.cle-etape { border: 2px solid var(--c-ice); border-radius: 50%; }
+.cle-poi { border: 2px solid #e7be78; transform: rotate(45deg) scale(.85); }
+.cle-suite { width: 18px; height: 0; border-top: 2px dotted var(--c-ice); vertical-align: 3px; }
+
+.carte-etapes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-border); }
+.carte-etapes button { all: unset; box-sizing: border-box; display: flex; gap: 12px; width: 100%; padding: 10px 4px; border-bottom: 1px solid var(--c-border); cursor: pointer; font-size: .9rem; }
+.carte-etapes button:focus-visible { outline: 2px solid var(--c-ice); }
+.carte-etapes time { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.carte-etapes button:hover span, .carte-etapes .actif span { color: var(--c-primary); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Fil */
 .live-feed { list-style: none; margin: 0; padding: 0; }
@@ -73,9 +111,11 @@
   .live-grid { grid-template-columns: 1fr; gap: 32px; }
   .live-side, .live-main { grid-column: 1; grid-row: auto; }
   .live-side { position: static; }
+  .carte-eva-grille { grid-template-columns: 1fr; }
+  .carte-leaflet { height: 380px; }
 }
 @media (max-width: 600px) {
   .post { grid-template-columns: 1fr; gap: 6px; }
   .data-row { grid-template-columns: 1fr; gap: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .live-badge::before, .eva-statut::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .live-badge::before, .eva-statut::before, .m-equipe::after { animation: none; } }

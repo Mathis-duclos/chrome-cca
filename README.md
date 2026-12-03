@@ -29,3 +29,11 @@ Avant validation, conserver les détails sous embargo en dehors des fichiers ser
 - `donnees` : les observations transmises ;
 - `medias` : les images reçues (`{ src, titre, legende }`). Tant que la liste est vide, la page affiche « Aucune image reçue pour le moment » ;
 - `statut` : passer à `"terminee"` à la fin de la sortie.
+
+### Carte interactive du parcours
+
+En haut de `eva.html`, la carte interactive du secteur 7 (Leaflet, chargé depuis jsDelivr ; script `js/carte-eva.js`, plan de fond `assets/img/secteur7-plan.svg`) se construit à partir du même objet `EVA`. On peut zoomer, déplacer la carte et ouvrir la fiche de chaque étape ou point d'intérêt :
+
+- une étape avec `carte: [x, y]` place un point numéroté et prolonge le parcours ; la dernière étape placée est la position actuelle des astronautes ;
+- une étape avec `poi: "id"` est rattachée à un point d'intérêt de `EVA.pois` (`type` : Observation, Prélèvement, Image…) ;
+- échelle du plan : 300 unités = 200 m.

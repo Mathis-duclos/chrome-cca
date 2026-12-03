@@ -20,20 +20,39 @@ const EVA = {
       titre: "En approche du secteur 7",
       texte: "Laurent et Wong approchent du secteur 7. Visibilité correcte, sol stable.",
       citation: "CCA, Laurent et Wong en approche du secteur 7. Visibilité correcte. Sol stable.",
+      carte: [90, 380]
     },
     {
       publie: "2026-12-03T23:24",
       titre: "Un reflet à 200 mètres",
       texte: "L'équipe aperçoit, à environ 200 mètres, quelque chose qui reflète la lumière. Ce n'est pas rocheux. L'équipe continue.",
       citation: "Il y a quelque chose qui reflète la lumière à 200 mètres. Ce n'est pas rocheux. On continue.",
-      type: "signal"
+      type: "signal",
+      carte: [320, 330]
     },
     {
       publie: "2026-12-03T23:24",
       titre: "Une formation cristalline",
       texte: "L'objet est une formation cristalline, translucide, haute d'environ 3 mètres. Elle pulse, faiblement mais de manière régulière. L'équipe n'a jamais rien vu de tel.",
       citation: "C'est une formation cristalline. Jamais vu ça. Elle est translucide, haute d'environ 3 mètres, et elle… elle pulse. Faiblement, mais de manière régulière.",
-      type: "decouverte"
+      type: "decouverte",
+      poi: "cristal"
+    }
+  ],
+
+  // Carte du secteur 7 (js/carte-eva.js). Unités du SVG : 300 = 200 m,
+  // la seule distance communiquée (repérage → formation). Le reste du
+  // placement est schématique.
+  // Étape : `carte: [x, y]` = position de l'équipe ; `poi: "id"` = étape
+  // rattachée à un point d'intérêt. La position actuelle est la dernière
+  // étape qui a une position.
+  pois: [
+    {
+      id: "cristal",
+      type: "Observation",
+      nom: "Formation cristalline",
+      pos: [560, 150],
+      infos: ["Translucide", "Environ 3 m de haut", "Pulse faiblement, de manière régulière"]
     }
   ],
 
@@ -47,7 +66,8 @@ const EVA = {
     { label: "Conditions", valeur: "Visibilité correcte · sol stable" }
   ],
 
-  // Ajouter ici les images reçues : { src, titre, legende }
+  // Ajouter ici les images reçues : { src, titre, legende }.
+  // Un point d'intérêt de type "Image" ou "Prélèvement" s'ajoute dans `pois`.
   medias: []
 };
 

@@ -11,7 +11,8 @@ function show(i) {
   const img = fig.querySelector('img');
   lbImg.src = fig.querySelector('.thumb').dataset.full || img.src;
   lbImg.alt = img.alt;
-  lbCap.textContent = fig.querySelector('figcaption').innerText.replace('\n', ' — ');
+  const cap = fig.querySelector('figcaption');
+  lbCap.textContent = [...cap.children].map(el => el.textContent.trim()).join(' — ');
 }
 items.forEach((fig, i) => fig.querySelector('.thumb').addEventListener('click', () => { show(i); lb.showModal(); }));
 lb.querySelector('.lb-close').addEventListener('click', () => lb.close());

@@ -73,9 +73,13 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 /* Sections */
 .section { padding: 90px 0; }
 .section-alt { background: var(--c-bg-alt); }
-.section-lead { color: var(--c-muted); margin-top: -.4em; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.card { background: linear-gradient(160deg, #333 0%, var(--c-ink) 60%); border: 1px solid var(--c-border); border-radius: var(--radius); padding: 24px; }
+.section-lead { color: var(--c-muted); margin: -.4em 0 36px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+/* Box DA : rectangle à angles vifs + étoile à quatre pointes sur chaque coin */
+.card, .box { position: relative; background: linear-gradient(160deg, #333 0%, var(--c-ink) 60%); border: 1px solid var(--c-border); border-radius: 0; padding: 24px; }
+.card::before, .box::before { content: ""; position: absolute; inset: -11px; pointer-events: none;
+  background: url("../assets/img/etoile.svg") top left / 22px auto no-repeat, url("../assets/img/etoile.svg") top right / 22px auto no-repeat,
+              url("../assets/img/etoile.svg") bottom left / 22px auto no-repeat, url("../assets/img/etoile.svg") bottom right / 22px auto no-repeat; }
 .card p { color: var(--c-muted); margin: 0; }
 
 /* Galerie : carrousel horizontal */
@@ -102,7 +106,7 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 
 /* Équipage */
 .crew-role { font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: var(--c-ice) !important; margin-bottom: .4em !important; }
-.grid-3 { row-gap: 20px; }
+
 
 /* Lightbox */
 .lightbox { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; color: var(--c-text); }

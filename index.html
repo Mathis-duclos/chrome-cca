@@ -23,6 +23,7 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" class="nav" aria-label="Navigation principale">
         <a href="#mission">Mission</a>
+        <a href="#actus">Actualités</a>
         <a href="#equipage">Équipage</a>
         <a href="#galerie">Galerie</a>
         <a href="#a-propos">À propos</a>
@@ -36,10 +37,10 @@
       <div class="wrap hero-inner">
         <p class="eyebrow">Mission AURORA · Odyssey IV · 2079</p>
         <h1 class="chrome">Six astronautes en orbite autour de Kepler-452c.</h1>
-        <p class="lead">Après 18 mois de voyage, Odyssey IV a atteint sa destination. Depuis la Terre, le Centre de Contrôle Aurora vous fait vivre chaque transmission.</p>
+        <p class="lead">Après 18 mois de voyage, l'<em>Odyssey IV</em> est arrivé à destination. Ses premières images sont tombées ce matin, et on vous les montre. Des infos vérifiées, expliquées simplement, en direct du Centre de Contrôle Aurora.</p>
         <div class="hero-cta">
           <a class="btn" href="#galerie">Voir les premières images</a>
-          <a class="btn btn-ghost" href="#mission">Comprendre la mission</a>
+          <a class="btn btn-ghost" href="#actus">Lire le dernier communiqué</a>
         </div>
         <dl class="stats">
           <div><dt>Distance</dt><dd>1 400 a.-l.</dd></div>
@@ -53,11 +54,24 @@
     <section id="mission" class="section">
       <div class="wrap">
         <h2>La mission</h2>
+        <p class="section-lead">Explorer une planète à 1 400 années-lumière, c'est compliqué. La comprendre, ça ne devrait pas l'être.</p>
         <div class="grid-3">
-          <article class="card"><h3>Découvrir</h3><p>Cartographier la zone Alpha et la vallée d'Aurelia depuis l'orbite.</p></article>
-          <article class="card"><h3>Comprendre</h3><p>Étudier les formations rocheuses stratifiées repérées lors du premier survol.</p></article>
-          <article class="card"><h3>Partager</h3><p>Relayer chaque transmission auprès du grand public, en toute transparence.</p></article>
+          <article class="card"><h3>Découvrir</h3><p>Survoler la zone Alpha et cartographier la vallée d'Aurelia, une vallée tellement grande qu'elle impressionne même l'équipage.</p></article>
+          <article class="card"><h3>Analyser</h3><p>Se poser, prélever des échantillons de sol et d'air, et étudier les roches stratifiées repérées au premier survol.</p></article>
+          <article class="card"><h3>Partager</h3><p>Vous raconter chaque transmission, sans jargon et sans rien enjoliver. Nous sommes la source officielle.</p></article>
         </div>
+      </div>
+    </section>
+
+    <!-- ACTUALITÉS : communiqué EVT01-A -->
+    <section id="actus" class="section section-alt">
+      <div class="wrap press">
+        <p class="eyebrow">Communiqué de presse · 3 décembre 2079</p>
+        <h2>Premières images haute résolution de Kepler-452c transmises par l'<em>Odyssey IV</em></h2>
+        <p><strong>Centre de Contrôle Aurora</strong> — Jeudi 3 décembre 2079. Nous venons de recevoir de l'<em>Odyssey IV</em> les toutes premières images haute résolution de Kepler-452c, prises lors du premier survol à basse altitude de la zone Alpha. Une avancée pour le programme Aurora, après seulement 18 mois de voyage.</p>
+        <blockquote>« C'est vraiment autre chose de le voir de près. La vallée d'Aurelia est immense. Patel est comme un gosse devant un sapin de Noël. »<cite>Lt. A. Laurent, pilote EVA, à bord de l'<em>Odyssey IV</em></cite></blockquote>
+        <p>Après ces premières images, l'équipage va tenter de se poser sur Kepler-452c pour prélever des échantillons, étudier les sols et l'air, puis explorer cette planète découverte il y a 32 ans. Nous vous tiendrons informés de l'avancée de la mission dans nos prochains communiqués. En attendant, découvrez ces toutes nouvelles images de Kepler-452c : elles promettent de très bons augures pour la suite.</p>
+        <a class="btn" href="#galerie">Voir les images</a>
       </div>
     </section>
 
@@ -65,7 +79,7 @@
     <section id="equipage" class="section">
       <div class="wrap">
         <h2>L'équipage d'Odyssey IV</h2>
-        <p class="section-lead">Six astronautes sélectionnés parmi 12 000 candidats, après cinq ans d'entraînement.</p>
+        <p class="section-lead">Six astronautes retenus parmi 12 000 candidats, après cinq ans d'entraînement. Autant dire que la sélection était plus serrée que pour un concert complet.</p>
         <div class="grid-3">
           <article class="card crew-card"><p class="crew-role">Commandante de mission</p><h3>Cdt. E. Ripley</h3><p>20 ans d'expérience, 3 missions orbitales dirigées.</p></article>
           <article class="card crew-card"><p class="crew-role">Chef scientifique</p><h3>Dr S. Patel</h3><p>Astrophysicien, spécialiste des exoplanètes.</p></article>
@@ -81,7 +95,7 @@
     <section id="galerie" class="section section-alt">
       <div class="wrap">
         <h2>Premières images de Kepler-452c</h2>
-        <p class="section-lead">Reçues le 3 décembre 2079 lors du premier survol basse altitude de la zone Alpha.</p>
+        <p class="section-lead">Reçues le 3 décembre 2079, lors du premier survol à basse altitude de la zone Alpha. Faites défiler, prenez votre temps : elles ont mis 18 mois à arriver.</p>
         <div class="carousel">
           <button class="car-btn car-prev" aria-label="Images précédentes" aria-controls="gallery">‹</button>
           <ul class="gallery" id="gallery" tabindex="0" aria-label="Galerie, faire défiler horizontalement">
@@ -128,8 +142,9 @@
       <div class="wrap about about-solo">
         <div>
           <h2>À propos de Chrome</h2>
-          <p>Chrome est une composante de la cellule de communication du Centre de Contrôle Aurora (CCA). Notre rôle : traduire les données de la mission en informations claires, vérifiées et accessibles à tous.</p>
-          <p>Communiqués, visuels, vidéos et web : nous relayons chaque étape d'Odyssey IV en temps réel.</p>
+          <p>Chrome est une composante de la cellule de communication du Centre de Contrôle Aurora (CCA). Notre mission : informer le grand public sur l'avancée de l'<em>Odyssey IV</em> et rendre l'exploration de Kepler-452c compréhensible par tous.</p>
+          <p>Source officielle, nous ne publions que des informations fiables et vérifiées. Mais rien n'interdit de le faire avec un peu de style : notre univers chrome, moderne et lumineux, est un clin d'œil à la technologie du vaisseau.</p>
+          <p>Nous publions au rythme des transmissions. Quand l'<em>Odyssey IV</em> parle, on vous le dit.</p>
         </div>
       </div>
     </section>

@@ -89,6 +89,12 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); text-transform: uppercase; }
 .car-btn[disabled] { opacity: .3; cursor: default; }
 @media (max-width: 760px) { .car-btn { display: none; } }
 
+/* Communiqué */
+.press > * { max-width: 780px; }
+.press h2 { text-transform: none; }
+.press blockquote { margin: 28px 0; padding: 20px 24px; border-left: 3px solid var(--c-ice); background: var(--c-surface); border-radius: 0 var(--radius) var(--radius) 0; font-size: 1.35rem; font-style: italic; }
+.press cite { display: block; margin-top: 10px; font-size: .9rem; font-style: normal; color: var(--c-muted); }
+
 /* Équipage */
 .crew-role { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: var(--c-ice) !important; margin-bottom: .4em !important; }
 .grid-3 { row-gap: 20px; }

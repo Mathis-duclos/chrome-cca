@@ -6,82 +6,128 @@
           content="width=device-width, initial-scale=1.0">
 
     <title>Administration - Chrome</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/admin.css">
 </head>
 
 <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
 
-    <h1>Administration des crises</h1>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html" aria-label="Accueil Chrome">
+                <img class="brand-picto" src="assets/img/picto.png" alt="" width="34" height="34">
+                <img class="brand-logo" src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213">
+            </a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+            <nav id="nav" class="nav" aria-label="Navigation principale">
+                <a href="index.html#mission">Mission</a>
+                <a href="index.html#crises">Crises</a>
+                <a href="index.html#actus">Actualités</a>
+                <a href="index.html#equipage">Équipage</a>
+                <a href="index.html#galerie">Galerie</a>
+                <a href="admin.html" class="nav-admin" aria-current="page">Administration</a>
+            </nav>
+        </div>
+    </header>
 
-    <form id="login-form">
-        <h2>Connexion</h2>
+    <main id="contenu" class="wrap admin-content">
+        <h1>Administration</h1>
 
-        <input type="email" id="email"
-               placeholder="Adresse email" required>
+        <form id="login-form">
+            <h2>Connexion</h2>
 
-        <input type="password" id="password"
-               placeholder="Mot de passe" required>
+            <input type="email" id="email"
+                   placeholder="Adresse email" required>
 
-        <button type="submit">Connexion</button>
-    </form>
+            <input type="password" id="password"
+                   placeholder="Mot de passe" required>
 
-    <main id="dashboard" hidden>
-
-        <button id="logout">Déconnexion</button>
-
-        <h2>Gestion des crises</h2>
-
-        <form id="crise-form">
-
-            <input type="hidden" id="crise-id">
-
-            <label>Date et heure</label>
-            <input type="datetime-local"
-                   id="date_heure" required>
-
-            <label>Nature</label>
-            <input type="text" id="nature" required>
-
-            <label>Gravité</label>
-            <select id="gravite">
-                <option value="faible">Faible</option>
-                <option value="moyenne">Moyenne</option>
-                <option value="haute">Haute</option>
-            </select>
-
-            <label>Statut</label>
-            <select id="statut">
-                <option value="en cours">En cours</option>
-                <option value="résolu">Résolu</option>
-            </select>
-
-            <label>Résolution</label>
-            <textarea id="resolution"></textarea>
-
-            <button type="submit">Enregistrer</button>
-            <button type="reset">Annuler</button>
-
+            <button type="submit">Connexion</button>
         </form>
 
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date / Heure</th>
-                        <th>Nature</th>
-                        <th>Gravité</th>
-                        <th>Statut</th>
-                        <th>Résolution</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+        <div id="dashboard" hidden>
 
-                <tbody id="admin-list"></tbody>
-            </table>
+            <button id="logout">Déconnexion</button>
+
+            <h2>Dernière alerte</h2>
+            <form id="alerte-form">
+                <p>Le titre et le message s’affichent sur la page d’accueil.</p>
+                <fieldset id="alerte-champs" disabled>
+                    <label for="alerte-titre">Titre du signal</label>
+                    <input id="alerte-titre" type="text" required maxlength="100">
+                    <label for="alerte-message">Message</label>
+                    <textarea id="alerte-message" required maxlength="500"></textarea>
+                    <button type="submit">Enregistrer l’alerte</button>
+                </fieldset>
+                <p id="alerte-retour" role="status"></p>
+            </form>
+
+            <h2>Gestion des crises</h2>
+
+            <form id="crise-form">
+
+                <input type="hidden" id="crise-id">
+
+                <label>Date et heure</label>
+                <input type="datetime-local"
+                       id="date_heure" required>
+
+                <label>Nature</label>
+                <input type="text" id="nature" required>
+
+                <label>Gravité</label>
+                <select id="gravite">
+                    <option value="faible">Faible</option>
+                    <option value="moyenne">Moyenne</option>
+                    <option value="haute">Haute</option>
+                </select>
+
+                <label>Statut</label>
+                <select id="statut">
+                    <option value="en cours">En cours</option>
+                    <option value="résolu">Résolu</option>
+                </select>
+
+                <label>Résolution</label>
+                <textarea id="resolution"></textarea>
+
+                <button type="submit">Enregistrer</button>
+                <button type="reset">Annuler</button>
+
+            </form>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date / Heure</th>
+                            <th>Nature</th>
+                            <th>Gravité</th>
+                            <th>Statut</th>
+                            <th>Résolution</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="admin-list"></tbody>
+                </table>
+            </div>
+
         </div>
-
     </main>
 
+    <footer class="site-footer">
+        <div class="wrap">
+            <p class="footer-brand"><img src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213"><span>Composante de la cellule de communication du Centre de Contrôle Aurora</span></p>
+            <p class="credits">Crédits : conception et réalisation par Chrome (Eric Tran-Ky, Clémence Hauvel, Edouard Fort, Hélène Tea, Mathis Duclos, Thibaud von-Borowski, Lennon Theodore), Hackathon AURORA, MMI Bordeaux, 2026. Mission fictive.</p>
+        </div>
+    </footer>
+
+    <script src="js/navigation.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
     <script src="js/admin.js"></script>

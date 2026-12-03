@@ -1,6 +1,11 @@
 const loginForm = document.getElementById("login-form");
 const dashboard = document.getElementById("dashboard");
 const criseForm = document.getElementById("crise-form");
+const alerteForm = document.getElementById("alerte-form");
+const alerteChamps = document.getElementById("alerte-champs");
+const alerteTitre = document.getElementById("alerte-titre");
+const alerteMessage = document.getElementById("alerte-message");
+const alerteRetour = document.getElementById("alerte-retour");
 
 loginForm.addEventListener("submit", async (event) => {
 
@@ -18,21 +23,73 @@ loginForm.addEventListener("submit", async (event) => {
     }
 
     verifierConnexion();
+});
 
-    async function verifierConnexion() {
+async function verifierConnexion() {
 
     const { data: { session } } =
         await supabaseClient.auth.getSession();
 
-    const admin = session?.user.id === "c1efb660-f798-4273-9304-c72e9321aa92";
+    const admin = session?.user.id === adminUserId;
 
     loginForm.hidden = admin;
     dashboard.hidden = !admin;
 
     if (admin) {
         afficherCrisesAdmin();
+        chargerAlerteAdmin();
+    } else {
+        alerteForm.reset();
+        alerteChamps.disabled = true;
+        alerteRetour.textContent = "";
     }
 }
+
+async function chargerAlerteAdmin() {
+    alerteChamps.disabled = true;
+    alerteRetour.textContent = "Chargement de l’alerte…";
+    const { data, error } = await supabaseClient
+        .from("alerte_site")
+        .select("titre, message")
+        .eq("id", 1)
+        .single();
+
+    if (dashboard.hidden) return;
+    if (error || !data) {
+        alerteRetour.textContent = "Impossible de charger l’alerte.";
+        return;
+    }
+
+    alerteTitre.value = data.titre;
+    alerteMessage.value = data.message;
+    alerteRetour.textContent = "";
+    alerteChamps.disabled = false;
+}
+
+alerteForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (alerteChamps.disabled || dashboard.hidden) return;
+
+    const titre = alerteTitre.value.trim();
+    const message = alerteMessage.value.trim();
+    if (!titre || !message) {
+        alerteRetour.textContent = "Renseigne le titre et le message de l’alerte.";
+        return;
+    }
+
+    alerteChamps.disabled = true;
+    alerteRetour.textContent = "Enregistrement…";
+    const { error } = await supabaseClient
+        .from("alerte_site")
+        .update({ titre, message })
+        .eq("id", 1)
+        .select("id")
+        .single();
+
+    if (dashboard.hidden) return;
+    alerteChamps.disabled = false;
+    alerteRetour.textContent = error ? "Impossible d’enregistrer l’alerte. Réessaie." : "Alerte enregistrée.";
+});
 
 document.getElementById("logout")
     .addEventListener("click", async () => {
@@ -200,4 +257,3 @@ async function supprimerCrise(id) {
 }
 
 verifierConnexion();
-});

@@ -40,6 +40,29 @@
   </header>
 
   <main id="contenu">
+    <section class="signal-alert" aria-labelledby="signal-alert-title">
+      <div class="wrap">
+        <div class="signal-alert-panel">
+          <div class="signal-alert-summary">
+            <h2 id="signal-alert-title">Dernière alerte</h2>
+            <p class="signal-alert-status">
+              <svg class="signal-alert-dot" viewBox="0 0 20 20" aria-hidden="true">
+                <circle class="signal-alert-ring" cx="10" cy="10" r="6" fill="none" stroke="currentColor"/>
+                <circle cx="10" cy="10" r="3.5" fill="currentColor"/>
+              </svg>
+              <strong id="signal-titre">Signal anormal détecté</strong>
+            </p>
+            <p class="signal-alert-description" id="signal-message">L’équipe au sol analyse le signal.</p>
+          </div>
+          <div class="signal-alert-updates">
+            <h3>Mises à jour</h3>
+            <p>Statut de publication · <strong id="signal-publication">Confidentiel</strong><button id="signal-publication-toggle" type="button" hidden>Confidentiel</button></p>
+            <p id="signal-publication-retour" role="status" hidden></p>
+            <div id="signal-bulletins"><p>Le premier bulletin paraîtra ici.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
     
     <section id="top" class="intro" aria-label="Mission AURORA : Odyssey IV en orbite autour de Kepler-452c">
       <div class="intro-sticky">
@@ -242,6 +265,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="js/supabase.js" defer></script>
   <script src="js/crises.js" defer></script>
+  <script src="js/alerte.js" defer></script>
+  <script src="js/navigation.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/intro.js" defer></script>
   <script src="js/communication.js" defer></script>

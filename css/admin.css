@@ -1,14 +1,17 @@
-* {
-    box-sizing: border-box;
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-body {
-    background: #161616;
-    color: white;
-    font-family: Arial, sans-serif;
-    max-width: 1200px;
-    margin: auto;
-    padding: 30px;
+.admin-content {
+    flex: 1;
+    width: 100%;
+    padding-block: clamp(24px, 5vw, 56px);
+}
+
+.admin-content h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
 }
 
 form {
@@ -31,7 +34,7 @@ textarea {
     border-radius: 5px;
 }
 
-button {
+.admin-content button {
     background: #354c63;
     color: white;
     border: none;
@@ -41,7 +44,7 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+.admin-content button:hover {
     background: #486580;
 }
 
@@ -66,6 +69,17 @@ th {
 
 textarea {
     min-height: 100px;
+}
+
+#alerte-champs {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+#alerte-retour:empty {
+    display: none;
 }
 
 [hidden] {

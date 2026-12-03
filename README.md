@@ -8,3 +8,13 @@ Site du Hackathon AURORA (MMI Bordeaux, 3-4 décembre 2026).
 - `assets/img/` : logo et visuels (provisoires pour l'instant)
 
 Site statique, sans build : déployable tel quel sur GitHub Pages ou Netlify.
+
+## Publier une mise à jour de l’alerte
+
+Pour activer l’édition du titre et du message depuis l’administration, appliquer la migration `supabase/migrations/202612030001_alerte_site.sql` au projet Supabase du site. La rubrique « Dernière alerte » permet ensuite d’enregistrer le texte visible à l’accueil. Les changements apparaissent au prochain chargement de la page.
+
+Pour activer le changement de statut depuis l’accueil, appliquer ensuite la migration `supabase/migrations/202612030002_publication_alerte.sql`. Une fois connecté à l’administration, revenir à l’accueil et cliquer sur l’étiquette « Confidentiel » ou « Public ». Le statut est enregistré dans Supabase et s’applique au prochain chargement de la page pour tous les visiteurs.
+
+Ajouter les bulletins autorisés dans `bulletins` dans `js/alerte.js`, puis redéployer le site. Les dates suivent le format `AAAA-MM-JJ` et le site affiche les bulletins du plus récent au plus ancien lorsque le statut est public.
+
+Avant validation, conserver les détails sous embargo en dehors des fichiers servis par le site et du dépôt public.

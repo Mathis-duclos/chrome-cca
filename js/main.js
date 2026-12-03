@@ -1,12 +1,3 @@
-// Menu mobile
-const toggle = document.querySelector('.nav-toggle');
-const nav = document.getElementById('nav');
-toggle.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', open);
-});
-nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', false); } });
-
 // Lightbox galerie
 const items = [...document.querySelectorAll('#gallery figure')];
 const lb = document.getElementById('lightbox');

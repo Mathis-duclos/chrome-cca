@@ -80,7 +80,7 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .f-etoile { --src: url("../assets/formes/etoile.svg"); width: 46px; aspect-ratio: 1; }
 .f-moyen { --src: url("../assets/formes/tribal-moyen.svg"); width: min(40vw, 420px); aspect-ratio: 361 / 183; right: -60px; top: 40px; opacity: .14; }
 .f-petit { --src: url("../assets/formes/tribal-petit.svg"); width: 150px; aspect-ratio: 153 / 93; }
-@media (max-width: 760px) { .f-hero { width: 90vw; right: -30%; top: auto; bottom: 2%; opacity: .25; } .f-eclat { display: none; } .f-moyen { opacity: .1; } }
+@media (max-width: 760px) { #a-propos .f-petit { top: 4px !important; right: 16px !important; width: 70px; transform: none !important; } .f-hero { width: 90vw; right: -30%; top: auto; bottom: 2%; opacity: .25; } .f-eclat { display: none; } .f-moyen { opacity: .1; } }
 
 /* Sections */
 .section { padding: 90px 0; }

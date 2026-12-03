@@ -151,6 +151,37 @@
     if (distEl.closest('.panel').classList.contains('on')) distEl.textContent = liveDistance();
     requestAnimationFrame(frame);
   }
+  // --- Snap par étape sur téléphone : un geste = une étape complète
+  const SNAP = [0, 0.35, 0.545, 0.88];
+  const touch = matchMedia('(pointer: coarse), (max-width: 760px)');
+  let settled = 0, lastY = scrollY, dir = 0, snapping = false, idle;
+  const span = () => intro.offsetHeight - innerHeight;
+  const yOf = q => intro.offsetTop + q * span();
+  function snapTo(y) {
+    snapping = true;
+    scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+  }
+  function onSettle() {
+    if (snapping) { snapping = false; settled = nearest(progress()); return; }
+    if (!touch.matches) return;
+    const p = progress(), y = scrollY;
+    if (y > yOf(1) + 2 || y < 0) return; // hors de l'intro : défilement libre
+    const i = nearest(p);
+    if (Math.abs(p - SNAP[i]) < 0.004) { settled = i; return; }
+    let next = dir > 0 ? settled + 1 : dir < 0 ? settled - 1 : i;
+    if (next >= SNAP.length) { snapTo(document.getElementById('mission').offsetTop - 64); return; }
+    next = clamp(next, 0, SNAP.length - 1);
+    snapTo(yOf(SNAP[next]));
+  }
+  function nearest(p) { let b = 0; SNAP.forEach((q, i) => { if (Math.abs(q - p) < Math.abs(SNAP[b] - p)) b = i; }); return b; }
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (!snapping && y !== lastY) dir = Math.sign(y - lastY);
+    lastY = y;
+    clearTimeout(idle);
+    idle = setTimeout(onSettle, 140);
+  }, { passive: true });
+
   layout();
   addEventListener('resize', layout);
   cur = target = progress();

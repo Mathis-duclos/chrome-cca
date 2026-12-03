@@ -50,13 +50,23 @@
                 <circle class="signal-alert-ring" cx="10" cy="10" r="6" fill="none" stroke="currentColor"/>
                 <circle cx="10" cy="10" r="3.5" fill="currentColor"/>
               </svg>
-              <strong id="signal-titre">Signal anormal détecté</strong>
+              <strong id="signal-titre">Signal anormal</strong>
             </p>
-            <p class="signal-alert-description" id="signal-message">L’équipe au sol analyse le signal.</p>
+            <div id="signal-brouillage">
+              <svg class="signal-alert-interference" viewBox="0 0 72 22" fill="none" aria-hidden="true">
+                <path class="signal-interference-trace" d="M1 11h9l4-4 4 8 5-12 5 14 4-6h5m8-5h7l4 4h7m-13 6h8l4-5h9"/>
+                <path class="signal-interference-offset" d="M35 6h6m-5 11h8m-1-6h4"/>
+              </svg>
+              <p class="signal-alert-description">L’équipe vous tiendra informés au plus vite.</p>
+            </div>
+            <p class="signal-alert-description" id="signal-message" hidden>L’équipe au sol analyse le signal.</p>
           </div>
           <div class="signal-alert-updates">
-            <h3>Mises à jour</h3>
-            <p>Statut de publication · <strong id="signal-publication">Confidentiel</strong><button id="signal-publication-toggle" type="button" hidden>Confidentiel</button></p>
+            <div class="signal-alert-updates-heading">
+              <h3>Mises à jour</h3>
+              <strong class="signal-alert-badge" id="signal-publication">Confidentiel</strong>
+              <button class="signal-alert-badge" id="signal-publication-toggle" type="button" hidden>Confidentiel</button>
+            </div>
             <p id="signal-publication-retour" role="status" hidden></p>
             <div id="signal-bulletins"><p>Le premier bulletin paraîtra ici.</p></div>
           </div>

@@ -1,5 +1,6 @@
 const loginForm = document.getElementById("login-form");
 const dashboard = document.getElementById("dashboard");
+const alerteVisiteur = document.getElementById("admin-alerte-visiteur");
 const criseForm = document.getElementById("crise-form");
 const alerteForm = document.getElementById("alerte-form");
 const alerteChamps = document.getElementById("alerte-champs");
@@ -33,12 +34,15 @@ async function verifierConnexion() {
     const admin = session?.user.id === adminUserId;
 
     loginForm.hidden = admin;
-    dashboard.hidden = !admin;
+    dashboard.inert = !admin;
+    alerteVisiteur.hidden = admin;
 
     if (admin) {
         afficherCrisesAdmin();
         chargerAlerteAdmin();
     } else {
+        criseForm.reset();
+        document.getElementById("admin-list").replaceChildren();
         alerteForm.reset();
         alerteChamps.disabled = true;
         alerteRetour.textContent = "";
@@ -54,7 +58,7 @@ async function chargerAlerteAdmin() {
         .eq("id", 1)
         .single();
 
-    if (dashboard.hidden) return;
+    if (dashboard.inert) return;
     if (error || !data) {
         alerteRetour.textContent = "Impossible de charger l’alerte.";
         return;
@@ -68,7 +72,7 @@ async function chargerAlerteAdmin() {
 
 alerteForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (alerteChamps.disabled || dashboard.hidden) return;
+    if (alerteChamps.disabled || dashboard.inert) return;
 
     const titre = alerteTitre.value.trim();
     const message = alerteMessage.value.trim();
@@ -86,7 +90,7 @@ alerteForm.addEventListener("submit", async (event) => {
         .select("id")
         .single();
 
-    if (dashboard.hidden) return;
+    if (dashboard.inert) return;
     alerteChamps.disabled = false;
     alerteRetour.textContent = error ? "Impossible d’enregistrer l’alerte. Réessaie." : "Alerte enregistrée.";
 });
@@ -112,6 +116,7 @@ document.getElementById("logout")
         .select("*")
         .order("date_heure", { ascending: false });
 
+    if (dashboard.inert) return;
     if (error) {
         alert(error.message);
         return;

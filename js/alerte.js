@@ -11,11 +11,19 @@ const boutonPublication = document.getElementById("signal-publication-toggle");
 const retourPublication = document.getElementById("signal-publication-retour");
 const bulletinsSignal = document.getElementById("signal-bulletins");
 const attenteBulletin = bulletinsSignal.firstElementChild;
+const brouillageSignal = document.getElementById("signal-brouillage");
+const titreSignal = document.getElementById("signal-titre");
+const messageSignal = document.getElementById("signal-message");
+const titreConfidentiel = titreSignal.textContent;
+let titrePublic = titreConfidentiel;
 let publication = alerte.publication;
 
 function afficherPublication() {
     const estPublique = publication === "public";
     const statut = estPublique ? "Public" : "Confidentiel";
+    titreSignal.textContent = estPublique ? titrePublic : titreConfidentiel;
+    brouillageSignal.hidden = estPublique;
+    messageSignal.hidden = !estPublique;
     etiquette.textContent = statut;
     boutonPublication.textContent = statut;
     boutonPublication.setAttribute("aria-label", estPublique
@@ -58,12 +66,11 @@ async function chargerSignal() {
         .single() : resultat;
 
     if (error || !data) return;
-    document.getElementById("signal-titre").textContent = data.titre;
-    document.getElementById("signal-message").textContent = data.message;
-    if (resultat.error) return;
-
+    titrePublic = data.titre;
+    messageSignal.textContent = data.message;
     publication = data.publication ?? alerte.publication;
     afficherPublication();
+    if (resultat.error) return;
 
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (session?.user.id === adminUserId) {

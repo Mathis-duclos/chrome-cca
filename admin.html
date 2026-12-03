@@ -49,74 +49,80 @@
             <button type="submit">Connexion</button>
         </form>
 
-        <div id="dashboard" hidden>
+        <div class="admin-dashboard">
+            <section id="admin-alerte-visiteur" class="admin-alerte-visiteur" aria-labelledby="admin-alerte-titre">
+                <h2 id="admin-alerte-titre">Une alerte est en cours</h2>
+                <p>L’équipe vous tiendra informés au plus vite.</p>
+            </section>
+            <div id="dashboard" inert>
 
-            <button id="logout">Déconnexion</button>
+                <button id="logout">Déconnexion</button>
 
-            <h2>Dernière alerte</h2>
-            <form id="alerte-form">
-                <p>Le titre et le message s’affichent sur la page d’accueil.</p>
-                <fieldset id="alerte-champs" disabled>
-                    <label for="alerte-titre">Titre du signal</label>
-                    <input id="alerte-titre" type="text" required maxlength="100">
-                    <label for="alerte-message">Message</label>
-                    <textarea id="alerte-message" required maxlength="500"></textarea>
-                    <button type="submit">Enregistrer l’alerte</button>
-                </fieldset>
-                <p id="alerte-retour" role="status"></p>
-            </form>
+                <h2>Dernière alerte</h2>
+                <form id="alerte-form">
+                    <p>Le titre et le message s’affichent à l’accueil lorsque l’alerte est publique.</p>
+                    <fieldset id="alerte-champs" disabled>
+                        <label for="alerte-titre">Titre du signal</label>
+                        <input id="alerte-titre" type="text" required maxlength="100">
+                        <label for="alerte-message">Message</label>
+                        <textarea id="alerte-message" required maxlength="500"></textarea>
+                        <button type="submit">Enregistrer l’alerte</button>
+                    </fieldset>
+                    <p id="alerte-retour" role="status"></p>
+                </form>
 
-            <h2>Gestion des crises</h2>
+                <h2>Gestion des crises</h2>
 
-            <form id="crise-form">
+                <form id="crise-form">
 
-                <input type="hidden" id="crise-id">
+                    <input type="hidden" id="crise-id">
 
-                <label>Date et heure</label>
-                <input type="datetime-local"
-                       id="date_heure" required>
+                    <label>Date et heure</label>
+                    <input type="datetime-local"
+                           id="date_heure" required>
 
-                <label>Nature</label>
-                <input type="text" id="nature" required>
+                    <label>Nature</label>
+                    <input type="text" id="nature" required>
 
-                <label>Gravité</label>
-                <select id="gravite">
-                    <option value="faible">Faible</option>
-                    <option value="moyenne">Moyenne</option>
-                    <option value="haute">Haute</option>
-                </select>
+                    <label>Gravité</label>
+                    <select id="gravite">
+                        <option value="faible">Faible</option>
+                        <option value="moyenne">Moyenne</option>
+                        <option value="haute">Haute</option>
+                    </select>
 
-                <label>Statut</label>
-                <select id="statut">
-                    <option value="en cours">En cours</option>
-                    <option value="résolu">Résolu</option>
-                </select>
+                    <label>Statut</label>
+                    <select id="statut">
+                        <option value="en cours">En cours</option>
+                        <option value="résolu">Résolu</option>
+                    </select>
 
-                <label>Résolution</label>
-                <textarea id="resolution"></textarea>
+                    <label>Résolution</label>
+                    <textarea id="resolution"></textarea>
 
-                <button type="submit">Enregistrer</button>
-                <button type="reset">Annuler</button>
+                    <button type="submit">Enregistrer</button>
+                    <button type="reset">Annuler</button>
 
-            </form>
+                </form>
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date / Heure</th>
-                            <th>Nature</th>
-                            <th>Gravité</th>
-                            <th>Statut</th>
-                            <th>Résolution</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date / Heure</th>
+                                <th>Nature</th>
+                                <th>Gravité</th>
+                                <th>Statut</th>
+                                <th>Résolution</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
 
-                    <tbody id="admin-list"></tbody>
-                </table>
+                        <tbody id="admin-list"></tbody>
+                    </table>
+                </div>
+
             </div>
-
         </div>
     </main>
 

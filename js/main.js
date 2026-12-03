@@ -32,3 +32,18 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') show(current - 1);
   if (e.key === 'ArrowRight') show(current + 1);
 });
+
+// Carrousel : boutons précédent / suivant
+const track = document.getElementById('gallery');
+const prev = document.querySelector('.car-prev');
+const next = document.querySelector('.car-next');
+const step = () => track.querySelector('.slide').offsetWidth + 20;
+prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+function updateButtons() {
+  prev.disabled = track.scrollLeft < 5;
+  next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 5;
+}
+track.addEventListener('scroll', updateButtons, { passive: true });
+window.addEventListener('resize', updateButtons);
+updateButtons();

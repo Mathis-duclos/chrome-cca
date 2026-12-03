@@ -28,6 +28,7 @@
       <nav id="nav" class="nav" aria-label="Navigation principale">
         <a href="index.html#mission">Mission</a>
         <a href="eva.html" aria-current="page">EVA en direct</a>
+        <a href="eva.html#signal">Signal</a>
         <a href="index.html#crises">Crises</a>
         <a href="index.html#actus">Actualités</a>
         <a href="index.html#equipage">Équipage</a>
@@ -66,6 +67,42 @@
             <ol id="carte-etapes" class="carte-etapes"></ol>
           </div>
         </div>
+      </section>
+
+      <section id="signal" class="wrap-live signal" aria-labelledby="signal-titre">
+        <h2 id="signal-titre" class="main-title">Le signal de la structure</h2>
+        <p class="signal-intro">Le signal détecté provient de la structure cristalline du secteur 7. Haute de 3,2 mètres, elle émet de la lumière selon un cycle régulier de 47 secondes et génère un champ électromagnétique faible mais mesurable. Son origine reste inconnue : il s'agit d'une découverte scientifique majeure, que l'équipe continue d'analyser.</p>
+
+        <div class="signal-grille">
+          <figure class="signal-releve">
+            <canvas id="signal-trace" class="signal-trace" role="img" aria-label="Intensité lumineuse relative sur les 94 dernières secondes, soit deux cycles de 47 secondes"></canvas>
+            <figcaption class="signal-lecture">
+              <span><i id="signal-voyant" class="signal-voyant" aria-hidden="true"></i>prochaine émission dans <b id="signal-prochaine">—</b></span>
+              <span>intensité <b id="signal-intensite">—</b></span>
+              <span id="signal-mode" data-synchro="true">temps réel</span>
+            </figcaption>
+            <div class="signal-commandes">
+              <button type="button" id="signal-pause" aria-pressed="false">Pause</button>
+              <span role="group" aria-label="Vitesse d'affichage">vitesse
+                <button type="button" data-vitesse="1" aria-pressed="true">1×</button>
+                <button type="button" data-vitesse="5" aria-pressed="false">5×</button>
+                <button type="button" data-vitesse="20" aria-pressed="false">20×</button>
+              </span>
+              <button type="button" id="signal-reel">Revenir au temps réel</button>
+            </div>
+          </figure>
+
+          <table class="signal-table">
+            <caption>Relevés</caption>
+            <tbody>
+              <tr><th scope="row">Période</th><td>47 s</td></tr>
+              <tr><th scope="row">Fréquence</th><td>0,021 Hz</td></tr>
+              <tr><th scope="row">Émissions par minute</th><td>1,28</td></tr>
+              <tr><th scope="row">Hauteur de la structure</th><td>3,2 m</td></tr>
+            </tbody>
+          </table>
+        </div>
+
       </section>
 
       <div class="wrap-live live-grid">
@@ -110,5 +147,6 @@
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
   <script src="js/eva.js" defer></script>
   <script src="js/carte-eva.js" defer></script>
+  <script src="js/signal.js" defer></script>
 </body>
 </html>

@@ -37,3 +37,7 @@ En haut de `eva.html`, la carte interactive du secteur 7 (Leaflet, chargé depui
 - une étape avec `carte: [x, y]` place un point numéroté et prolonge le parcours ; la dernière étape placée est la position actuelle des astronautes ;
 - une étape avec `poi: "id"` est rattachée à un point d'intérêt de `EVA.pois` (`type` : Observation, Prélèvement, Image…) ;
 - échelle du plan : 300 unités = 200 m.
+
+### Visualiseur du signal
+
+Section `eva.html#signal` (lien « Signal » dans le menu), script `js/signal.js`. Réglages dans `EVA.signal` de `js/eva.js` : `periode` (47 s) et `depuis` (publication de la découverte, point de départ du compteur). Protocole NOVA : ne pas employer les mots vie, extraterrestre, alien, organisme ou créature dans les textes.

@@ -52,19 +52,29 @@ const EVA = {
       type: "Observation",
       nom: "Formation cristalline",
       pos: [560, 150],
-      infos: ["Translucide", "Environ 3 m de haut", "Pulse faiblement, de manière régulière"]
+      infos: ["Structure cristalline d'origine inconnue", "3,2 m de haut", "Émet de la lumière selon un cycle de 47 secondes", "Champ électromagnétique faible mais mesurable"]
     }
   ],
 
   donnees: [
-    { label: "Objet", valeur: "Formation cristalline" },
-    { label: "Hauteur", valeur: "≈ 3 m" },
+    { label: "Objet", valeur: "Structure cristalline d'origine inconnue" },
+    { label: "Hauteur", valeur: "3,2 m" },
     { label: "Aspect", valeur: "Translucide" },
-    { label: "Lumière", valeur: "Pulse faiblement, de manière régulière" },
+    { label: "Lumière", valeur: "Émission selon un cycle de 47 s" },
+    { label: "Champ électromagnétique", valeur: "Faible mais mesurable" },
+    { label: "Signal détecté", valeur: "Provient de la structure" },
     { label: "Distance au repérage", valeur: "≈ 200 m" },
     { label: "Lieu", valeur: "Secteur 7" },
     { label: "Conditions", valeur: "Visibilité correcte · sol stable" }
   ],
+
+  // Signal de la structure (js/signal.js). Seule la période de 47 s a été
+  // mesurée. `depuis` = publication de la découverte sur le site : point de
+  // départ du compteur de cycles.
+  signal: {
+    periode: 47,
+    depuis: "2026-12-03T23:24"
+  },
 
   // Ajouter ici les images reçues : { src, titre, legende }.
   // Un point d'intérêt de type "Image" ou "Prélèvement" s'ajoute dans `pois`.

@@ -82,6 +82,30 @@
 .carte-etapes time { color: var(--c-muted); font-variant-numeric: tabular-nums; }
 .carte-etapes button:hover span, .carte-etapes .actif span { color: var(--c-primary); text-decoration: underline; text-underline-offset: 3px; }
 
+/* Visualiseur du signal : présenté comme un relevé d'instrument */
+.signal { margin-bottom: 56px; scroll-margin-top: 80px; }
+.signal-intro { max-width: 760px; margin: -4px 0 24px; font: 400 1.05rem/1.6 var(--serif); }
+.signal-grille { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; }
+.signal-releve { margin: 0; }
+.signal-trace { display: block; width: 100%; height: 220px; background: #111314; border: 1px solid #262b2e; }
+.signal-lecture { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 10px 0; border-bottom: 1px solid #262b2e; font: 400 .85rem/1.4 ui-monospace, Consolas, monospace; color: var(--c-muted); }
+.signal-lecture b { font-weight: 600; color: var(--c-text); }
+.signal-voyant { display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--c-ice); vertical-align: 1px; }
+#signal-mode { margin-left: auto; color: #e7be78; }
+#signal-mode[data-synchro="true"] { color: #87e0a6; }
+.signal-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding-top: 10px; font-size: .85rem; color: var(--c-muted); }
+.signal-commandes button { padding: 2px 0; background: none; border: 0; border-bottom: 1px solid transparent; color: var(--c-text); font: 500 .85rem var(--font-body); cursor: pointer; }
+.signal-commandes button:hover { border-bottom-color: var(--c-muted); }
+.signal-commandes button[aria-pressed="true"] { border-bottom-color: var(--c-ice); color: var(--c-ice); }
+.signal-commandes span button { margin-left: 6px; }
+.signal-commandes button:focus-visible { outline: 1px solid var(--c-ice); outline-offset: 3px; }
+.signal-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.signal-table caption { text-align: left; padding-bottom: 8px; font-weight: 600; }
+.signal-table th, .signal-table td { padding: 8px 0; border-top: 1px solid #262b2e; vertical-align: top; }
+.signal-table tr:last-child th, .signal-table tr:last-child td { border-bottom: 1px solid #262b2e; }
+.signal-table th { font-weight: 400; color: var(--c-muted); text-align: left; padding-right: 12px; }
+.signal-table td { text-align: right; font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+
 /* Fil */
 .live-feed { list-style: none; margin: 0; padding: 0; }
 .post { display: grid; grid-template-columns: 70px 1fr; gap: 20px; padding: 24px 0; border-top: 1px solid var(--c-border); }
@@ -113,8 +137,11 @@
   .live-side { position: static; }
   .carte-eva-grille { grid-template-columns: 1fr; }
   .carte-leaflet { height: 380px; }
+  .signal-grille { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
+  .signal-trace { height: 180px; }
+  #signal-mode { margin-left: 0; }
   .post { grid-template-columns: 1fr; gap: 6px; }
   .data-row { grid-template-columns: 1fr; gap: 2px; }
 }

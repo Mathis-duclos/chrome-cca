@@ -271,3 +271,102 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
   .crises-table td { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border: 0; text-align: right; }
   .crises-table td::before { content: attr(data-label); color: var(--c-muted); font-weight: 400; flex-shrink: 0; text-align: left; }
 }
+
+
+#communication-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 5%;
+    background: #19382c;
+    color: #a8e6bf;
+    font-size: .85rem;
+}
+
+.mode-degrade #communication-alert {
+    background: #351919;
+    color: #ff9696;
+    box-shadow: inset 0 -2px #e45c5c, inset 0 -5px #65dddd55;
+}
+
+#toggle-communication {
+    background: transparent;
+    border: 1px solid currentColor;
+    color: inherit;
+    font: inherit;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.mode-degrade .brand-logo,
+.mode-degrade .panel-hero h1,
+.mode-degrade #communication-status {
+    animation: communication-glitch 1.8s steps(1, end) infinite;
+}
+
+.mode-degrade .panel-hero h1 {
+    --communication-rest-filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .6));
+}
+
+.mode-degrade .world,
+.mode-degrade .radar {
+    animation: communication-glitch 2.3s steps(1, end) infinite reverse;
+}
+
+.mode-degrade::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(210, 235, 255, .12) 3px 4px),
+        repeating-linear-gradient(113deg, transparent 0 5px, rgba(210, 235, 255, .04) 5px 6px);
+    pointer-events: none;
+    z-index: 999;
+}
+
+.mode-degrade::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        repeating-linear-gradient(90deg, #51e4e455 0 7%, transparent 7% 16%, #f04e6844 16% 24%, transparent 24% 31%) 0 28% / 100% 5px no-repeat,
+        repeating-linear-gradient(90deg, transparent 0 13%, #ecf8ff66 13% 17%, transparent 17% 23%) 0 71% / 100% 3px no-repeat,
+        linear-gradient(transparent 46%, #78d6ed33 49%, #f3fbff66 50%, #ee537e33 51%, transparent 55%);
+    pointer-events: none;
+    z-index: 998;
+    animation: communication-scan 3.2s steps(14, end) infinite;
+}
+
+@keyframes communication-glitch {
+    0%, 12%, 70%, 82%, 100% {
+        transform: none;
+        filter: var(--communication-rest-filter, none);
+    }
+    4%, 74% {
+        transform: translateX(-6px) skewX(-6deg);
+        filter: drop-shadow(5px 0 #e45c5c) drop-shadow(-4px 0 #65dddd);
+    }
+    8%, 78% {
+        transform: translateX(5px) skewX(5deg);
+        filter: drop-shadow(-4px 0 #e45c5c) drop-shadow(5px 0 #65dddd);
+    }
+}
+
+@keyframes communication-scan {
+    from { transform: translateY(-45%); }
+    to { transform: translateY(45%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mode-degrade .brand-logo,
+    .mode-degrade .panel-hero h1,
+    .mode-degrade #communication-status,
+    .mode-degrade .world,
+    .mode-degrade .radar,
+    .mode-degrade::before {
+        animation: none;
+    }
+}

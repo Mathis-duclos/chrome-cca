@@ -83,7 +83,12 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
   overflow-wrap: anywhere;
 }
 .signal-alert-dot { display: block; flex: none; width: 20px; height: 1.35em; overflow: visible; color: #ffc48f; }
-.signal-alert-ring { opacity: .6; stroke-width: 1.6; transform-origin: center; animation: signal-alert-pulse 1.2s ease-out 4; }
+.signal-alert-ring {
+  opacity: .6;
+  stroke-width: 1.6;
+  transform-origin: center;
+  animation: signal-alert-pulse 1.15s ease-out 4;
+}
 .signal-alert-description, .signal-alert-updates p { margin: 4px 0 0; color: var(--c-muted); font-size: .85rem; overflow-wrap: anywhere; }
 .signal-alert-description, #signal-brouillage { margin-inline-start: 28px; }
 #signal-brouillage:not([hidden]) { display: flex; align-items: center; gap: 8px; margin-block-start: 5px; }
@@ -95,23 +100,24 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .signal-alert-updates-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
 .signal-alert-updates-heading h3 { margin: 0; }
 .signal-alert-badge {
-  border: 1px solid var(--c-border);
+  border: 1px solid #ffc48f;
   border-radius: 4px;
-  background: transparent;
-  color: var(--c-text);
+  background: #3a2a20;
+  color: #ffc48f;
   font: 600 .75rem/1.35 var(--font-body);
   padding: 2px 6px;
 }
-#signal-publication-toggle { cursor: pointer; border-color: var(--c-muted); }
-#signal-publication-toggle:hover { background: var(--c-surface); }
+#signal-publication-toggle { cursor: pointer; }
+#signal-publication-toggle:hover { background: #523623; }
 #signal-publication-toggle:disabled { opacity: .55; cursor: wait; }
 .signal-alert-bulletins { margin: 8px 0 0; padding: 0; list-style: none; font-size: .85rem; }
 .signal-alert-bulletins li + li { margin-top: 6px; }
 .signal-alert-bulletins time { color: var(--c-muted); }
 
 @keyframes signal-alert-pulse {
-  from { opacity: 1; transform: scale(.65); }
-  to { opacity: 0; transform: scale(2.4); }
+  0% { opacity: 1; transform: scale(.7); }
+  22% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 0; transform: scale(3); }
 }
 @media (max-width: 600px) {
   .signal-alert-panel { grid-template-columns: minmax(0, 1fr); }

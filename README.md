@@ -15,6 +15,8 @@ Pour activer l’édition du titre et du message depuis l’administration, appl
 
 Pour activer le changement de statut depuis l’accueil, appliquer ensuite la migration `supabase/migrations/202612030002_publication_alerte.sql`. Une fois connecté à l’administration, revenir à l’accueil et cliquer sur l’étiquette « Confidentiel » ou « Public ». Le statut est enregistré dans Supabase et s’applique au prochain chargement de la page pour tous les visiteurs.
 
+Après application de la migration `supabase/migrations/202612030003_visibilite_alerte.sql`, le bouton « Retirer l’alerte du site » dans l’administration masque complètement le bandeau. Le bouton « Réafficher l’alerte » remet en ligne le texte et le statut enregistrés.
+
 Ajouter les bulletins autorisés dans `bulletins` dans `js/alerte.js`, puis redéployer le site. Les dates suivent le format `AAAA-MM-JJ` et le site affiche les bulletins du plus récent au plus ancien lorsque le statut est public.
 
 Avant validation, conserver les détails sous embargo en dehors des fichiers servis par le site et du dépôt public.

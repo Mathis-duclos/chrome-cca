@@ -112,6 +112,16 @@ textarea {
     display: none;
 }
 
+.admin-content .admin-alerte-visibilite {
+    background: transparent;
+    border: 1px solid #ffc48f;
+    color: #ffc48f;
+}
+
+.admin-content .admin-alerte-visibilite:hover {
+    background: #3a2a20;
+}
+
 [hidden] {
     display: none !important;
 }

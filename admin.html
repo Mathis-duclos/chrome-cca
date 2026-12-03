@@ -50,7 +50,7 @@
         </form>
 
         <div class="admin-dashboard">
-            <section id="admin-alerte-visiteur" class="admin-alerte-visiteur" aria-labelledby="admin-alerte-titre">
+            <section id="admin-alerte-visiteur" class="admin-alerte-visiteur" aria-labelledby="admin-alerte-titre" hidden>
                 <h2 id="admin-alerte-titre">Une alerte est en cours</h2>
                 <p>L’équipe vous tiendra informés au plus vite.</p>
             </section>
@@ -67,6 +67,7 @@
                         <label for="alerte-message">Message</label>
                         <textarea id="alerte-message" required maxlength="500"></textarea>
                         <button type="submit">Enregistrer l’alerte</button>
+                        <button id="alerte-visibilite" type="button" class="admin-alerte-visibilite" hidden>Retirer l’alerte du site</button>
                     </fieldset>
                     <p id="alerte-retour" role="status"></p>
                 </form>

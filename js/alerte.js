@@ -6,6 +6,7 @@ const alerte = {
     ]
 };
 
+const bandeauSignal = document.getElementById("signal-alert");
 const etiquette = document.getElementById("signal-publication");
 const boutonPublication = document.getElementById("signal-publication-toggle");
 const retourPublication = document.getElementById("signal-publication-retour");
@@ -52,25 +53,15 @@ function afficherPublication() {
 }
 
 async function chargerSignal() {
-    const resultat = await supabaseClient
-        .from("alerte_site")
-        .select("titre, message, publication")
-        .eq("id", 1)
-        .single();
+    const { data, error } = await lireAlerteSite();
+    if (error || !data || data.active === false) return;
 
-    // Continuer à afficher le signal si seule la première migration est installée.
-    const { data, error } = resultat.error ? await supabaseClient
-        .from("alerte_site")
-        .select("titre, message")
-        .eq("id", 1)
-        .single() : resultat;
-
-    if (error || !data) return;
     titrePublic = data.titre;
     messageSignal.textContent = data.message;
     publication = data.publication ?? alerte.publication;
     afficherPublication();
-    if (resultat.error) return;
+    bandeauSignal.hidden = false;
+    if (!Object.hasOwn(data, "publication")) return;
 
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (session?.user.id === adminUserId) {

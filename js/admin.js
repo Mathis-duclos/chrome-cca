@@ -7,6 +7,8 @@ const alerteChamps = document.getElementById("alerte-champs");
 const alerteTitre = document.getElementById("alerte-titre");
 const alerteMessage = document.getElementById("alerte-message");
 const alerteRetour = document.getElementById("alerte-retour");
+const alerteVisibilite = document.getElementById("alerte-visibilite");
+let alerteActive;
 
 loginForm.addEventListener("submit", async (event) => {
 
@@ -35,7 +37,7 @@ async function verifierConnexion() {
 
     loginForm.hidden = admin;
     dashboard.inert = !admin;
-    alerteVisiteur.hidden = admin;
+    alerteVisiteur.hidden = true;
 
     if (admin) {
         afficherCrisesAdmin();
@@ -45,18 +47,20 @@ async function verifierConnexion() {
         document.getElementById("admin-list").replaceChildren();
         alerteForm.reset();
         alerteChamps.disabled = true;
+        alerteVisibilite.hidden = true;
         alerteRetour.textContent = "";
+
+        const { data } = await lireAlerteSite();
+        if (dashboard.inert && data && data.active !== false) {
+            alerteVisiteur.hidden = false;
+        }
     }
 }
 
 async function chargerAlerteAdmin() {
     alerteChamps.disabled = true;
     alerteRetour.textContent = "Chargement de l’alerte…";
-    const { data, error } = await supabaseClient
-        .from("alerte_site")
-        .select("titre, message")
-        .eq("id", 1)
-        .single();
+    const { data, error } = await lireAlerteSite();
 
     if (dashboard.inert) return;
     if (error || !data) {
@@ -66,9 +70,40 @@ async function chargerAlerteAdmin() {
 
     alerteTitre.value = data.titre;
     alerteMessage.value = data.message;
+    afficherVisibiliteAlerte(data.active);
     alerteRetour.textContent = "";
     alerteChamps.disabled = false;
 }
+
+function afficherVisibiliteAlerte(active) {
+    alerteActive = active;
+    alerteVisibilite.hidden = typeof active !== "boolean";
+    alerteVisibilite.textContent = active ? "Retirer l’alerte du site" : "Réafficher l’alerte";
+}
+
+alerteVisibilite.addEventListener("click", async () => {
+    if (dashboard.inert || alerteChamps.disabled || alerteVisibilite.hidden) return;
+
+    alerteChamps.disabled = true;
+    alerteRetour.textContent = "Enregistrement…";
+    const { data, error } = await supabaseClient
+        .from("alerte_site")
+        .update({ active: !alerteActive })
+        .eq("id", 1)
+        .select("active")
+        .single();
+
+    if (dashboard.inert) return;
+    alerteChamps.disabled = false;
+    if (error || !data) {
+        alerteRetour.textContent = "Impossible de changer l’affichage de l’alerte.";
+        return;
+    }
+
+    afficherVisibiliteAlerte(data.active);
+    alerteRetour.textContent = data.active ? "L’alerte est de nouveau visible sur le site." : "L’alerte a été retirée du site.";
+    alerteVisibilite.focus();
+});
 
 alerteForm.addEventListener("submit", async (event) => {
     event.preventDefault();

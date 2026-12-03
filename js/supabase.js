@@ -6,3 +6,7 @@ const supabaseClient = window.supabase.createClient(
     supabaseUrl,
     supabaseKey
 );
+
+function lireAlerteSite() {
+    return supabaseClient.from("alerte_site").select("*").eq("id", 1).single();
+}

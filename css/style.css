@@ -70,6 +70,18 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .stats dt { color: var(--c-muted); font-weight: 600; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
 .stats dd { margin: 0; font: 700 2rem var(--font-title); }
 
+/* Formes de la DA (assets/formes), colorées via mask */
+.forme { position: absolute; pointer-events: none; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; background: var(--c-ice); }
+.forme-chrome { background: var(--chrome); }
+.hero, .section { position: relative; overflow: hidden; }
+.hero-inner, .section > .wrap { position: relative; z-index: 1; }
+.f-hero { --src: url("../assets/formes/tribal-grand.svg"); width: min(44vw, 600px); aspect-ratio: 359 / 180; right: -7%; top: 40%; opacity: .9; filter: drop-shadow(0 6px 18px rgba(0,0,0,.6)); }
+.f-eclat { --src: url("../assets/formes/eclat-long.svg"); width: clamp(48px, 6vw, 84px); aspect-ratio: 95 / 227; right: 24%; top: 22%; }
+.f-etoile { --src: url("../assets/formes/etoile.svg"); width: 46px; aspect-ratio: 1; }
+.f-moyen { --src: url("../assets/formes/tribal-moyen.svg"); width: min(40vw, 420px); aspect-ratio: 361 / 183; right: -60px; top: 40px; opacity: .14; }
+.f-petit { --src: url("../assets/formes/tribal-petit.svg"); width: 150px; aspect-ratio: 153 / 93; }
+@media (max-width: 760px) { .f-hero { width: 90vw; right: -30%; top: auto; bottom: 2%; opacity: .25; } .f-eclat { display: none; } .f-moyen { opacity: .1; } }
+
 /* Sections */
 .section { padding: 90px 0; }
 .section-alt { background: var(--c-bg-alt); }
@@ -77,9 +89,9 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 /* Box DA : rectangle à angles vifs + étoile à quatre pointes sur chaque coin */
 .card, .box { position: relative; background: linear-gradient(160deg, #333 0%, var(--c-ink) 60%); border: 1px solid var(--c-border); border-radius: 0; padding: 24px; }
-.card::before, .box::before { content: ""; position: absolute; inset: -11px; pointer-events: none;
-  background: url("../assets/img/etoile.svg") top left / 22px auto no-repeat, url("../assets/img/etoile.svg") top right / 22px auto no-repeat,
-              url("../assets/img/etoile.svg") bottom left / 22px auto no-repeat, url("../assets/img/etoile.svg") bottom right / 22px auto no-repeat; }
+.card::before, .box::before { content: ""; position: absolute; inset: -13px; pointer-events: none; background: var(--c-ice);
+  -webkit-mask: url("../assets/formes/etoile.svg") top left / 26px no-repeat, url("../assets/formes/etoile.svg") top right / 26px no-repeat, url("../assets/formes/etoile.svg") bottom left / 26px no-repeat, url("../assets/formes/etoile.svg") bottom right / 26px no-repeat;
+          mask: url("../assets/formes/etoile.svg") top left / 26px no-repeat, url("../assets/formes/etoile.svg") top right / 26px no-repeat, url("../assets/formes/etoile.svg") bottom left / 26px no-repeat, url("../assets/formes/etoile.svg") bottom right / 26px no-repeat; }
 .card p { color: var(--c-muted); margin: 0; }
 
 /* Galerie : carrousel horizontal */

@@ -24,7 +24,7 @@ loginForm.addEventListener("submit", async (event) => {
     const { data: { session } } =
         await supabaseClient.auth.getSession();
 
-    const admin = session?.user.id === "a42fc7e3-c725-4544-80a7-26b4d2b45aca";
+    const admin = session?.user.id === "c1efb660-f798-4273-9304-c72e9321aa92";
 
     loginForm.hidden = admin;
     dashboard.hidden = !admin;

@@ -32,24 +32,68 @@
   </header>
 
   <main id="contenu">
-    <!-- HÉRO : mission AURORA -->
-    <section id="top" class="hero">
-      <span class="forme forme-chrome f-hero" aria-hidden="true"></span>
-      <span class="forme f-eclat" aria-hidden="true"></span>
-      <span class="forme f-etoile" style="right: 7%; top: 18%;" aria-hidden="true"></span>
-      <div class="wrap hero-inner">
-        <p class="eyebrow">Mission AURORA · Odyssey IV · 2079</p>
-        <h1 class="chrome">Six astronautes en orbite autour de Kepler-452c.</h1>
-        <p class="lead">Après 18 mois de voyage, l'<em>Odyssey IV</em> est arrivé à destination. Ses premières images sont tombées ce matin, et on vous les montre. Des infos vérifiées, expliquées simplement, en direct du Centre de Contrôle Aurora.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#galerie">Voir les premières images</a>
-          <a class="btn btn-ghost" href="#actus">Lire le dernier communiqué</a>
+    <!-- INTRO RADAR : animée au scroll (js/intro.js) -->
+    <section id="top" class="intro" aria-label="Mission AURORA : Odyssey IV en orbite autour de Kepler-452c">
+      <div class="intro-sticky">
+        <svg class="world" id="world" aria-hidden="true">
+          <g id="cam">
+            <path id="stars-a" class="stars stars-a" d=""/>
+            <path id="stars-b" class="stars stars-b" d=""/>
+            <path id="traj" class="traj" d=""/>
+            <path id="trail" class="trail" d=""/>
+            <path id="months" class="month-dots" d=""/>
+            <path id="months-on" class="month-dots on" d=""/>
+            <circle id="kepler" class="body" cx="0" cy="0" r="40"/>
+            <circle id="earth" class="body" cx="-2200" cy="300" r="14"/>
+            <path id="bodies" class="body-dots" d="M0 0h0M-2200 300h0"/>
+          </g>
+        </svg>
+        <div class="radar" id="radar" aria-hidden="true">
+          <div class="ring" data-r="1"></div><div class="ring" data-r="2"></div><div class="ring" data-r="3"></div><div class="ring" data-r="4"></div>
+          <div class="cross cross-h"></div><div class="cross cross-v"></div>
+          <div class="sweep"></div>
+          <span class="ring-label" id="ring-label"></span>
+          <div class="crew-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="blip"><span class="ping"></span></div>
+          <span class="blip-label">odyssey iv</span>
         </div>
-        <dl class="stats">
-          <div><dt>Distance</dt><dd>1 400 a.-l.</dd></div>
-          <div><dt>Équipage</dt><dd>6</dd></div>
-          <div><dt>Voyage</dt><dd>18 mois</dd></div>
-        </dl>
+        <span class="wlabel" id="lab-kepler">kepler-452c</span>
+        <span class="wlabel" id="lab-earth">terre</span>
+
+        <div class="panel panel-hero" data-from="0" data-to=".19">
+          <p class="eyebrow">Mission AURORA · Odyssey IV · 2079</p>
+          <h1 class="chrome">Six astronautes en orbite autour de Kepler-452c.</h1>
+          <p class="lead">Après 18 mois de voyage, l'<em>Odyssey IV</em> est arrivé à destination. Ses premières images sont tombées ce matin, et on vous les montre. Des infos vérifiées, expliquées simplement, en direct du Centre de Contrôle Aurora.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#galerie">Voir les premières images</a>
+            <a class="btn btn-ghost" href="#actus">Lire le dernier communiqué</a>
+          </div>
+          <p class="scroll-hint">Faites défiler pour suivre le signal</p>
+        </div>
+
+        <div class="panel" data-from=".22" data-to=".4">
+          <p class="eyebrow">Équipage à bord</p>
+          <p class="big chrome">6</p>
+          <p class="big-sub">astronautes, 6 signaux vitaux au vert</p>
+          <ul class="crew-list">
+            <li>Cdt. E. Ripley</li><li>Dr S. Patel</li><li>Lt. A. Laurent</li><li>Spc. T. Wong</li><li>Dr E. Silva</li><li>Spc. N. Davis</li>
+          </ul>
+        </div>
+
+        <div class="panel" data-from=".44" data-to=".63">
+          <p class="eyebrow">Distance depuis la Terre</p>
+          <p class="big chrome">1 400 <small>a.-l.</small></p>
+          <p class="big-sub">soit, en ce moment même :</p>
+          <p class="live"><span id="dist-km">13 244 980 000 000 000</span> km <span class="live-dot">en direct</span></p>
+        </div>
+
+        <div class="panel" data-from=".67" data-to=".9">
+          <p class="eyebrow">Durée du voyage</p>
+          <p class="big chrome"><span id="month-count">18</span> <small>mois</small></p>
+          <p class="big-sub">de la Terre à Kepler-452c. Chaque point sur le radar, c'est un mois de trajet.</p>
+        </div>
+
+        <ol class="intro-steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
       </div>
     </section>
 
@@ -171,5 +215,6 @@
   </dialog>
 
   <script src="js/main.js" defer></script>
+  <script src="js/intro.js" defer></script>
 </body>
 </html>

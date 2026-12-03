@@ -1,222 +1,583 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chrome — Cellule de communication du CCA</title>
-  <meta name="description" content="Suivez en direct la mission AURORA vers Kepler-452c avec Chrome, composante de la cellule de communication du Centre de Contrôle Aurora.">
-  <link rel="icon" type="image/png" href="assets/img/favicon-48.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <meta property="og:image" content="assets/img/logo-chrome.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Chrome — Cellule de communication du CCA</title>
+
+    <meta name="description" content="Suivez en direct la mission AURORA vers Kepler-452c avec Chrome, composante de la cellule de communication du Centre de Contrôle Aurora.">
+
+    <link rel="icon" type="image/png" href="assets/img/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <meta property="og:image" content="assets/img/logo-chrome.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-  <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Accueil Chrome">
-        <img class="brand-picto" src="assets/img/picto.png" alt="" width="34" height="34">
-        <img class="brand-logo" src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213">
-      </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-      <nav id="nav" class="nav" aria-label="Navigation principale">
-        <a href="#mission">Mission</a>
-        <a href="#actus">Actualités</a>
-        <a href="#equipage">Équipage</a>
-        <a href="#galerie">Galerie</a>
-        <a href="#a-propos">À propos</a>
-      </nav>
-    </div>
-  </header>
+    <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <main id="contenu">
-    <!-- INTRO RADAR : animée au scroll (js/intro.js) -->
-    <section id="top" class="intro" aria-label="Mission AURORA : Odyssey IV en orbite autour de Kepler-452c">
-      <div class="intro-sticky">
-        <svg class="world" id="world" aria-hidden="true">
-          <g id="cam">
-            <path id="stars-a" class="stars stars-a" d=""/>
-            <path id="stars-b" class="stars stars-b" d=""/>
-            <path id="traj" class="traj" d=""/>
-            <path id="trail" class="trail" d=""/>
-            <path id="months" class="month-dots" d=""/>
-            <path id="months-on" class="month-dots on" d=""/>
-            <circle id="kepler" class="body" cx="0" cy="0" r="40"/>
-            <circle id="earth" class="body" cx="-2200" cy="300" r="14"/>
-            <path id="bodies" class="body-dots" d="M0 0h0M-2200 300h0"/>
-          </g>
-        </svg>
-        <div class="radar" id="radar" aria-hidden="true">
-          <div class="ring" data-r="1"></div><div class="ring" data-r="2"></div><div class="ring" data-r="3"></div><div class="ring" data-r="4"></div>
-          <div class="cross cross-h"></div><div class="cross cross-v"></div>
-          <div class="sweep"></div>
-          <span class="ring-label" id="ring-label"></span>
-          <div class="crew-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="blip"><span class="ping"></span></div>
-          <span class="blip-label">odyssey iv</span>
+    <header class="site-header">
+        <div class="wrap header-inner">
+
+            <a class="brand" href="#top" aria-label="Accueil Chrome">
+                <img class="brand-picto" src="assets/img/picto.png" alt="" width="34" height="34">
+                <img class="brand-logo" src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213">
+            </a>
+
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav">
+                Menu
+            </button>
+
+            <nav id="nav" class="nav" aria-label="Navigation principale">
+                <a href="#mission">Mission</a>
+                <a href="#crises">Crises</a>
+                <a href="#actus">Actualités</a>
+                <a href="#equipage">Équipage</a>
+                <a href="#galerie">Galerie</a>
+                <a href="admin.html" class="nav-admin">Administration ↗</a>
+            </nav>
+
         </div>
-        <span class="wlabel" id="lab-kepler">kepler-452c</span>
-        <span class="wlabel" id="lab-earth">terre</span>
+    </header>
 
-        <div class="panel panel-hero" data-from="0" data-to=".19">
-          <p class="eyebrow">Mission AURORA · Odyssey IV · 2079</p>
-          <h1 class="chrome">Six astronautes en orbite autour de Kepler-452c.</h1>
-          <p class="lead">Après 18 mois de voyage, l'<em>Odyssey IV</em> est arrivé à destination. Ses premières images sont tombées ce matin, et on vous les montre. Des infos vérifiées, expliquées simplement, en direct du Centre de Contrôle Aurora.</p>
-          <div class="hero-cta">
-            <a class="btn" href="#galerie">Voir les premières images</a>
-            <a class="btn btn-ghost" href="#actus">Lire le dernier communiqué</a>
-          </div>
-          <p class="scroll-hint">Faites défiler pour suivre le signal</p>
+    <main id="contenu">
+
+        <section id="top" class="intro" aria-label="Mission AURORA : Odyssey IV en orbite autour de Kepler-452c">
+
+            <div class="intro-sticky">
+
+                <svg class="world" id="world" aria-hidden="true">
+                    <g id="cam">
+                        <path id="stars-a" class="stars stars-a" d=""/>
+                        <path id="stars-b" class="stars stars-b" d=""/>
+                        <path id="traj" class="traj" d=""/>
+                        <path id="trail" class="trail" d=""/>
+                        <path id="months" class="month-dots" d=""/>
+                        <path id="months-on" class="month-dots on" d=""/>
+                        <circle id="kepler" class="body" cx="0" cy="0" r="40"/>
+                        <circle id="earth" class="body" cx="-2200" cy="300" r="14"/>
+                        <path id="bodies" class="body-dots" d="M0 0h0M-2200 300h0"/>
+                    </g>
+                </svg>
+
+                <div class="radar" id="radar" aria-hidden="true">
+                    <div class="ring" data-r="1"></div>
+                    <div class="ring" data-r="2"></div>
+                    <div class="ring" data-r="3"></div>
+                    <div class="ring" data-r="4"></div>
+
+                    <div class="cross cross-h"></div>
+                    <div class="cross cross-v"></div>
+                    <div class="sweep"></div>
+
+                    <span class="ring-label" id="ring-label"></span>
+
+                    <div class="crew-dots">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </div>
+
+                    <div class="blip">
+                        <span class="ping"></span>
+                    </div>
+
+                    <span class="blip-label">odyssey iv</span>
+                </div>
+
+                <span class="wlabel" id="lab-kepler">kepler-452c</span>
+                <span class="wlabel" id="lab-earth">terre</span>
+
+                <div class="panel panel-hero" data-from="0" data-to=".19">
+
+                    <p class="eyebrow">
+                        Mission AURORA · Odyssey IV · 2079
+                    </p>
+
+                    <h1 class="chrome">
+                        Six astronautes en orbite autour de Kepler-452c.
+                    </h1>
+
+                    <p class="lead">
+                        Après 18 mois de voyage, l'<em>Odyssey IV</em> est arrivé à destination. Ses premières images sont tombées ce matin, et on vous les montre. Des infos vérifiées, expliquées simplement, en direct du Centre de Contrôle Aurora.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a class="btn" href="#crises">Suivre les crises</a>
+                        <a class="btn btn-ghost" href="#actus">Lire le dernier communiqué</a>
+                    </div>
+
+                    <p class="scroll-hint">
+                        Faites défiler pour suivre le signal
+                    </p>
+
+                </div>
+
+                <div class="panel" data-from=".22" data-to=".4">
+
+                    <p class="eyebrow">Équipage à bord</p>
+                    <p class="big chrome">6</p>
+                    <p class="big-sub">astronautes, 6 signaux vitaux au vert</p>
+
+                    <ul class="crew-list">
+                        <li>Cdt. E. Ripley</li>
+                        <li>Dr S. Patel</li>
+                        <li>Lt. A. Laurent</li>
+                        <li>Spc. T. Wong</li>
+                        <li>Dr E. Silva</li>
+                        <li>Spc. N. Davis</li>
+                    </ul>
+
+                </div>
+
+                <div class="panel" data-from=".44" data-to=".63">
+
+                    <p class="eyebrow">Distance depuis la Terre</p>
+
+                    <p class="big chrome">
+                        1 400 <small>a.-l.</small>
+                    </p>
+
+                    <p class="big-sub">soit, en ce moment même :</p>
+
+                    <p class="live">
+                        <span id="dist-km">13 244 980 000 000 000</span>
+                        km
+                        <span class="live-dot">en direct</span>
+                    </p>
+
+                </div>
+
+                <div class="panel" data-from=".67" data-to=".9">
+
+                    <p class="eyebrow">Durée du voyage</p>
+
+                    <p class="big chrome">
+                        <span id="month-count">18</span>
+                        <small>mois</small>
+                    </p>
+
+                    <p class="big-sub">
+                        de la Terre à Kepler-452c. Chaque point sur le radar, c'est un mois de trajet.
+                    </p>
+
+                </div>
+
+                <ol class="intro-steps" aria-hidden="true">
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                </ol>
+
+            </div>
+
+        </section>
+
+        <section id="crises" class="section">
+
+            <div class="wrap">
+
+                <p class="eyebrow">
+                    Centre de Contrôle Aurora / Odyssey IV
+                </p>
+
+                <h2>État des crises</h2>
+
+                <p class="section-lead">
+                    Les derniers incidents signalés à bord et leur résolution.
+                </p>
+
+                <div class="crises-container" tabindex="0" role="region" aria-label="Tableau des crises">
+
+                    <table class="crises-table">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Date / Heure</th>
+                                <th scope="col">Incident</th>
+                                <th scope="col">Gravité</th>
+                                <th scope="col">Statut</th>
+                                <th scope="col">Résolution</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="crises-list"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="crises-message" role="status">
+                    Chargement des crises…
+                </p>
+
+            </div>
+
+        </section>
+
+        <section id="mission" class="section">
+
+            <div class="wrap">
+
+                <h2>La mission</h2>
+
+                <p class="section-lead">
+                    Explorer une planète à 1 400 années-lumière, c'est compliqué. La comprendre, ça ne devrait pas l'être.
+                </p>
+
+                <div class="grid-3">
+
+                    <article class="card">
+                        <h3>Découvrir</h3>
+
+                        <p>
+                            Survoler la zone Alpha et cartographier la vallée d'Aurelia, une vallée tellement grande qu'elle impressionne même l'équipage.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>Analyser</h3>
+
+                        <p>
+                            Se poser, prélever des échantillons de sol et d'air, et étudier les roches stratifiées repérées au premier survol.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <h3>Partager</h3>
+
+                        <p>
+                            Vous raconter chaque transmission, sans jargon et sans rien enjoliver. Nous sommes la source officielle.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="actus" class="section section-alt">
+
+            <span class="forme f-moyen" aria-hidden="true"></span>
+
+            <div class="wrap press">
+
+                <p class="eyebrow">
+                    Communiqué de presse · 3 décembre 2079
+                </p>
+
+                <h2>
+                    Premières images haute résolution de Kepler-452c transmises par l'<em>Odyssey IV</em>
+                </h2>
+
+                <p>
+                    <strong>Centre de Contrôle Aurora</strong> — Jeudi 3 décembre 2079. Nous venons de recevoir de l'<em>Odyssey IV</em> les toutes premières images haute résolution de Kepler-452c, prises lors du premier survol à basse altitude de la zone Alpha. Une avancée pour le programme Aurora, après seulement 18 mois de voyage.
+                </p>
+
+                <blockquote>
+                    « C'est vraiment autre chose de le voir de près. La vallée d'Aurelia est immense. Patel est comme un gosse devant un sapin de Noël. »
+
+                    <cite>
+                        Lt. A. Laurent, pilote EVA, à bord de l'<em>Odyssey IV</em>
+                    </cite>
+                </blockquote>
+
+                <p>
+                    Après ces premières images, l'équipage va tenter de se poser sur Kepler-452c pour prélever des échantillons, étudier les sols et l'air, puis explorer cette planète découverte il y a 32 ans. Nous vous tiendrons informés de l'avancée de la mission dans nos prochains communiqués. En attendant, découvrez ces toutes nouvelles images de Kepler-452c : elles promettent de très bons augures pour la suite.
+                </p>
+
+                <a class="btn" href="#galerie">
+                    Voir les images
+                </a>
+
+            </div>
+
+        </section>
+
+        <section id="equipage" class="section">
+
+            <div class="wrap">
+
+                <h2>L'équipage d'Odyssey IV</h2>
+
+                <p class="section-lead">
+                    Six astronautes retenus parmi 12 000 candidats, après cinq ans d'entraînement. Autant dire que la sélection était plus serrée que pour un concert complet.
+                </p>
+
+                <div class="grid-3">
+
+                    <article class="card crew-card">
+                        <p class="crew-role">Commandante de mission</p>
+                        <h3>Cdt. E. Ripley</h3>
+                        <p>20 ans d'expérience, 3 missions orbitales dirigées.</p>
+                    </article>
+
+                    <article class="card crew-card">
+                        <p class="crew-role">Chef scientifique</p>
+                        <h3>Dr S. Patel</h3>
+                        <p>Astrophysicien, spécialiste des exoplanètes.</p>
+                    </article>
+
+                    <article class="card crew-card">
+                        <p class="crew-role">Pilote EVA</p>
+                        <h3>Lt. A. Laurent</h3>
+                        <p>Expert en sorties extravéhiculaires et exploration de terrain.</p>
+                    </article>
+
+                    <article class="card crew-card">
+                        <p class="crew-role">Ingénieure de bord</p>
+                        <h3>Spc. T. Wong</h3>
+                        <p>Responsable des systèmes et des réparations.</p>
+                    </article>
+
+                    <article class="card crew-card">
+                        <p class="crew-role">Médecin de bord</p>
+                        <h3>Dr E. Silva</h3>
+                        <p>Spécialiste de la médecine spatiale longue durée.</p>
+                    </article>
+
+                    <article class="card crew-card">
+                        <p class="crew-role">Officier communications</p>
+                        <h3>Spc. N. Davis</h3>
+                        <p>Gère le lien entre Odyssey IV et la Terre.</p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="galerie" class="section section-alt">
+
+            <span class="forme f-moyen" aria-hidden="true"></span>
+
+            <div class="wrap">
+
+                <h2>Premières images de Kepler-452c</h2>
+
+                <p class="section-lead">
+                    Reçues le 3 décembre 2079, lors du premier survol à basse altitude de la zone Alpha. Faites défiler, prenez votre temps : elles ont mis 18 mois à arriver.
+                </p>
+
+                <div class="carousel">
+
+                    <button class="car-btn car-prev" aria-label="Images précédentes" aria-controls="gallery">
+                        ‹
+                    </button>
+
+                    <ul class="gallery" id="gallery" tabindex="0" aria-label="Galerie, faire défiler horizontalement">
+
+                        <li class="slide">
+                            <figure>
+
+                                <button class="thumb" data-full="assets/img/kepler-01.jpg">
+                                    <img src="assets/img/kepler-01.jpg" alt="Vallée d'Aurelia vue depuis l'orbite basse" loading="lazy" width="800" height="600">
+                                </button>
+
+                                <figcaption>
+                                    <strong>Vallée d'Aurelia</strong>
+                                    <span>Zone Alpha · 03/12/2079 · Lt. A. Laurent</span>
+                                </figcaption>
+
+                            </figure>
+                        </li>
+
+                        <li class="slide">
+                            <figure>
+
+                                <button class="thumb" data-full="assets/img/kepler-02.jpg">
+                                    <img src="assets/img/kepler-02.jpg" alt="Formations rocheuses stratifiées" loading="lazy" width="800" height="600">
+                                </button>
+
+                                <figcaption>
+                                    <strong>Roches stratifiées</strong>
+                                    <span>Zone Alpha · 03/12/2079 · Dr S. Patel</span>
+                                </figcaption>
+
+                            </figure>
+                        </li>
+
+                        <li class="slide">
+                            <figure>
+
+                                <button class="thumb" data-full="assets/img/kepler-03.jpg">
+                                    <img src="assets/img/kepler-03.jpg" alt="Horizon de Kepler-452c au lever de l'étoile" loading="lazy" width="800" height="600">
+                                </button>
+
+                                <figcaption>
+                                    <strong>Horizon</strong>
+                                    <span>Orbite basse · 03/12/2079 · Cdt. E. Ripley</span>
+                                </figcaption>
+
+                            </figure>
+                        </li>
+
+                        <li class="slide">
+                            <figure>
+
+                                <button class="thumb" data-full="assets/img/kepler-04.jpg">
+                                    <img src="assets/img/kepler-04.jpg" alt="Canyon au nord de la vallée" loading="lazy" width="800" height="600">
+                                </button>
+
+                                <figcaption>
+                                    <strong>Canyon nord</strong>
+                                    <span>Zone Alpha · 03/12/2079 · Lt. A. Laurent</span>
+                                </figcaption>
+
+                            </figure>
+                        </li>
+
+                        <li class="slide">
+                            <figure>
+
+                                <button class="thumb" data-full="assets/img/kepler-05.jpg">
+                                    <img src="assets/img/kepler-05.jpg" alt="Plateau sombre de type basaltique" loading="lazy" width="800" height="600">
+                                </button>
+
+                                <figcaption>
+                                    <strong>Plateau de basalte</strong>
+                                    <span>Zone Bêta · 03/12/2079 · Dr S. Patel</span>
+                                </figcaption>
+
+                            </figure>
+                        </li>
+
+                        <li class="slide">
+                            <figure>
+
+                                <button class="thumb" data-full="assets/img/kepler-06.jpg">
+                                    <img src="assets/img/kepler-06.jpg" alt="Couche nuageuse en haute atmosphère" loading="lazy" width="800" height="600">
+                                </button>
+
+                                <figcaption>
+                                    <strong>Nuages d'altitude</strong>
+                                    <span>Orbite haute · 03/12/2079 · Spc. N. Davis</span>
+                                </figcaption>
+
+                            </figure>
+                        </li>
+
+                        <li class="slide">
+                            <figure>
+
+                                <button class="thumb" data-full="assets/img/kepler-07.jpg">
+                                    <img src="assets/img/kepler-07.jpg" alt="Ancien delta fluvial asséché" loading="lazy" width="800" height="600">
+                                </button>
+
+                                <figcaption>
+                                    <strong>Delta asséché</strong>
+                                    <span>Zone Alpha · 03/12/2079 · Dr S. Patel</span>
+                                </figcaption>
+
+                            </figure>
+                        </li>
+
+                        <li class="slide">
+                            <figure>
+
+                                <button class="thumb" data-full="assets/img/kepler-08.jpg">
+                                    <img src="assets/img/kepler-08.jpg" alt="Odyssey IV au-dessus de Kepler-452c" loading="lazy" width="800" height="600">
+                                </button>
+
+                                <figcaption>
+                                    <strong>Odyssey IV</strong>
+                                    <span>Orbite basse · 03/12/2079 · Spc. T. Wong</span>
+                                </figcaption>
+
+                            </figure>
+                        </li>
+
+                    </ul>
+
+                    <button class="car-btn car-next" aria-label="Images suivantes" aria-controls="gallery">
+                        ›
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="a-propos" class="section">
+
+            <img class="about-picto" src="assets/img/picto.png" alt="" width="256" height="256">
+
+            <div class="wrap about about-solo">
+
+                <div>
+
+                    <h2>À propos de Chrome</h2>
+
+                    <p>
+                        Chrome est une composante de la cellule de communication du Centre de Contrôle Aurora (CCA). Notre mission : informer le grand public sur l'avancée de l'<em>Odyssey IV</em> et rendre l'exploration de Kepler-452c compréhensible par tous.
+                    </p>
+
+                    <p>
+                        Nous publions au rythme des transmissions. Quand l'<em>Odyssey IV</em> parle, on vous le dit.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="wrap">
+
+            <p class="footer-brand">
+                <img src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213">
+
+                <span>
+                    Composante de la cellule de communication du Centre de Contrôle Aurora
+                </span>
+            </p>
+
+            <p class="credits">
+                Crédits : conception et réalisation par Chrome (Eric Tran-Ky, Clémence Hauvel, Edouard Fort, Hélène Tea, Mathis Duclos, Thibaud von-Borowski, Lennon Theodore), Hackathon AURORA, MMI Bordeaux, 2026. Mission fictive.
+            </p>
+
         </div>
 
-        <div class="panel" data-from=".22" data-to=".4">
-          <p class="eyebrow">Équipage à bord</p>
-          <p class="big chrome">6</p>
-          <p class="big-sub">astronautes, 6 signaux vitaux au vert</p>
-          <ul class="crew-list">
-            <li>Cdt. E. Ripley</li><li>Dr S. Patel</li><li>Lt. A. Laurent</li><li>Spc. T. Wong</li><li>Dr E. Silva</li><li>Spc. N. Davis</li>
-          </ul>
-        </div>
+    </footer>
 
-        <div class="panel" data-from=".44" data-to=".63">
-          <p class="eyebrow">Distance depuis la Terre</p>
-          <p class="big chrome">1 400 <small>a.-l.</small></p>
-          <p class="big-sub">soit, en ce moment même :</p>
-          <p class="live"><span id="dist-km">13 244 980 000 000 000</span> km <span class="live-dot">en direct</span></p>
-        </div>
+    <dialog id="lightbox" class="lightbox" aria-label="Image agrandie">
 
-        <div class="panel" data-from=".67" data-to=".9">
-          <p class="eyebrow">Durée du voyage</p>
-          <p class="big chrome"><span id="month-count">18</span> <small>mois</small></p>
-          <p class="big-sub">de la Terre à Kepler-452c. Chaque point sur le radar, c'est un mois de trajet.</p>
-        </div>
+        <button class="lb-close" aria-label="Fermer">×</button>
+        <button class="lb-prev" aria-label="Image précédente">‹</button>
 
-        <ol class="intro-steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
-      </div>
-    </section>
+        <figure>
+            <img alt="">
+            <figcaption></figcaption>
+        </figure>
 
-    <!-- MISSION -->
-    <section id="mission" class="section">
-      <div class="wrap">
-        <h2>La mission</h2>
-        <p class="section-lead">Explorer une planète à 1 400 années-lumière, c'est compliqué. La comprendre, ça ne devrait pas l'être.</p>
-        <div class="grid-3">
-          <article class="card"><h3>Découvrir</h3><p>Survoler la zone Alpha et cartographier la vallée d'Aurelia, une vallée tellement grande qu'elle impressionne même l'équipage.</p></article>
-          <article class="card"><h3>Analyser</h3><p>Se poser, prélever des échantillons de sol et d'air, et étudier les roches stratifiées repérées au premier survol.</p></article>
-          <article class="card"><h3>Partager</h3><p>Vous raconter chaque transmission, sans jargon et sans rien enjoliver. Nous sommes la source officielle.</p></article>
-        </div>
-      </div>
-    </section>
+        <button class="lb-next" aria-label="Image suivante">›</button>
 
-    <!-- ACTUALITÉS : communiqué EVT01-A -->
-    <section id="actus" class="section section-alt">
-      <span class="forme f-moyen" aria-hidden="true"></span>
-      <div class="wrap press">
-        <p class="eyebrow">Communiqué de presse · 3 décembre 2079</p>
-        <h2>Premières images haute résolution de Kepler-452c transmises par l'<em>Odyssey IV</em></h2>
-        <p><strong>Centre de Contrôle Aurora</strong> — Jeudi 3 décembre 2079. Nous venons de recevoir de l'<em>Odyssey IV</em> les toutes premières images haute résolution de Kepler-452c, prises lors du premier survol à basse altitude de la zone Alpha. Une avancée pour le programme Aurora, après seulement 18 mois de voyage.</p>
-        <blockquote>« C'est vraiment autre chose de le voir de près. La vallée d'Aurelia est immense. Patel est comme un gosse devant un sapin de Noël. »<cite>Lt. A. Laurent, pilote EVA, à bord de l'<em>Odyssey IV</em></cite></blockquote>
-        <p>Après ces premières images, l'équipage va tenter de se poser sur Kepler-452c pour prélever des échantillons, étudier les sols et l'air, puis explorer cette planète découverte il y a 32 ans. Nous vous tiendrons informés de l'avancée de la mission dans nos prochains communiqués. En attendant, découvrez ces toutes nouvelles images de Kepler-452c : elles promettent de très bons augures pour la suite.</p>
-        <a class="btn" href="#galerie">Voir les images</a>
-      </div>
-    </section>
+    </dialog>
 
-    <!-- ÉQUIPAGE -->
-    <section id="equipage" class="section">
-      <div class="wrap">
-        <h2>L'équipage d'Odyssey IV</h2>
-        <p class="section-lead">Six astronautes retenus parmi 12 000 candidats, après cinq ans d'entraînement. Autant dire que la sélection était plus serrée que pour un concert complet.</p>
-        <div class="grid-3">
-          <article class="card crew-card"><p class="crew-role">Commandante de mission</p><h3>Cdt. E. Ripley</h3><p>20 ans d'expérience, 3 missions orbitales dirigées.</p></article>
-          <article class="card crew-card"><p class="crew-role">Chef scientifique</p><h3>Dr S. Patel</h3><p>Astrophysicien, spécialiste des exoplanètes.</p></article>
-          <article class="card crew-card"><p class="crew-role">Pilote EVA</p><h3>Lt. A. Laurent</h3><p>Expert en sorties extravéhiculaires et exploration de terrain.</p></article>
-          <article class="card crew-card"><p class="crew-role">Ingénieure de bord</p><h3>Spc. T. Wong</h3><p>Responsable des systèmes et des réparations.</p></article>
-          <article class="card crew-card"><p class="crew-role">Médecin de bord</p><h3>Dr E. Silva</h3><p>Spécialiste de la médecine spatiale longue durée.</p></article>
-          <article class="card crew-card"><p class="crew-role">Officier communications</p><h3>Spc. N. Davis</h3><p>Gère le lien entre Odyssey IV et la Terre.</p></article>
-        </div>
-      </div>
-    </section>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/crises.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/intro.js" defer></script>
 
-    <!-- GALERIE (EVT01-C) -->
-    <section id="galerie" class="section section-alt">
-      <span class="forme f-moyen" aria-hidden="true"></span>
-      <div class="wrap">
-        <h2>Premières images de Kepler-452c</h2>
-        <p class="section-lead">Reçues le 3 décembre 2079, lors du premier survol à basse altitude de la zone Alpha. Faites défiler, prenez votre temps : elles ont mis 18 mois à arriver.</p>
-        <div class="carousel">
-          <button class="car-btn car-prev" aria-label="Images précédentes" aria-controls="gallery">‹</button>
-          <ul class="gallery" id="gallery" tabindex="0" aria-label="Galerie, faire défiler horizontalement">
-          <li class="slide"><figure>
-            <button class="thumb" data-full="assets/img/kepler-01.jpg"><img src="assets/img/kepler-01.jpg" alt="Vallée d'Aurelia vue depuis l'orbite basse" loading="lazy" width="800" height="600"></button>
-            <figcaption><strong>Vallée d'Aurelia</strong><span>Zone Alpha · 03/12/2079 · Lt. A. Laurent</span></figcaption>
-          </figure></li>
-          <li class="slide"><figure>
-            <button class="thumb" data-full="assets/img/kepler-02.jpg"><img src="assets/img/kepler-02.jpg" alt="Formations rocheuses stratifiées" loading="lazy" width="800" height="600"></button>
-            <figcaption><strong>Roches stratifiées</strong><span>Zone Alpha · 03/12/2079 · Dr S. Patel</span></figcaption>
-          </figure></li>
-          <li class="slide"><figure>
-            <button class="thumb" data-full="assets/img/kepler-03.jpg"><img src="assets/img/kepler-03.jpg" alt="Horizon de Kepler-452c au lever de l'étoile" loading="lazy" width="800" height="600"></button>
-            <figcaption><strong>Horizon</strong><span>Orbite basse · 03/12/2079 · Cdt. E. Ripley</span></figcaption>
-          </figure></li>
-          <li class="slide"><figure>
-            <button class="thumb" data-full="assets/img/kepler-04.jpg"><img src="assets/img/kepler-04.jpg" alt="Canyon au nord de la vallée" loading="lazy" width="800" height="600"></button>
-            <figcaption><strong>Canyon nord</strong><span>Zone Alpha · 03/12/2079 · Lt. A. Laurent</span></figcaption>
-          </figure></li>
-          <li class="slide"><figure>
-            <button class="thumb" data-full="assets/img/kepler-05.jpg"><img src="assets/img/kepler-05.jpg" alt="Plateau sombre de type basaltique" loading="lazy" width="800" height="600"></button>
-            <figcaption><strong>Plateau de basalte</strong><span>Zone Bêta · 03/12/2079 · Dr S. Patel</span></figcaption>
-          </figure></li>
-          <li class="slide"><figure>
-            <button class="thumb" data-full="assets/img/kepler-06.jpg"><img src="assets/img/kepler-06.jpg" alt="Couche nuageuse en haute atmosphère" loading="lazy" width="800" height="600"></button>
-            <figcaption><strong>Nuages d'altitude</strong><span>Orbite haute · 03/12/2079 · Spc. N. Davis</span></figcaption>
-          </figure></li>
-          <li class="slide"><figure>
-            <button class="thumb" data-full="assets/img/kepler-07.jpg"><img src="assets/img/kepler-07.jpg" alt="Ancien delta fluvial asséché" loading="lazy" width="800" height="600"></button>
-            <figcaption><strong>Delta asséché</strong><span>Zone Alpha · 03/12/2079 · Dr S. Patel</span></figcaption>
-          </figure></li>
-          <li class="slide"><figure>
-            <button class="thumb" data-full="assets/img/kepler-08.jpg"><img src="assets/img/kepler-08.jpg" alt="Odyssey IV au-dessus de Kepler-452c" loading="lazy" width="800" height="600"></button>
-            <figcaption><strong>Odyssey IV</strong><span>Orbite basse · 03/12/2079 · Spc. T. Wong</span></figcaption>
-          </figure></li>
-          </ul>
-          <button class="car-btn car-next" aria-label="Images suivantes" aria-controls="gallery">›</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- À PROPOS -->
-    <section id="a-propos" class="section">
-      <img class="about-picto" src="assets/img/picto.png" alt="" width="256" height="256">
-      <div class="wrap about about-solo">
-        <div>
-          <h2>À propos de Chrome</h2>
-          <p>Chrome est une composante de la cellule de communication du Centre de Contrôle Aurora (CCA). Notre mission : informer le grand public sur l'avancée de l'<em>Odyssey IV</em> et rendre l'exploration de Kepler-452c compréhensible par tous.</p>
-          <p>Nous publions au rythme des transmissions. Quand l'<em>Odyssey IV</em> parle, on vous le dit.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p class="footer-brand"><img src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213"><span>Composante de la cellule de communication du Centre de Contrôle Aurora</span></p>
-      <p class="credits">Crédits : conception et réalisation par Chrome (Eric Tran-Ky, Clémence Hauvel, Edouard Fort, Hélène Tea, Mathis Duclos, Thibaud von-Borowski, Lennon Theodore), Hackathon AURORA, MMI Bordeaux, 2026. Mission fictive.</p>
-    </div>
-  </footer>
-
-  <!-- Lightbox -->
-  <dialog id="lightbox" class="lightbox" aria-label="Image agrandie">
-    <button class="lb-close" aria-label="Fermer">×</button>
-    <button class="lb-prev" aria-label="Image précédente">‹</button>
-    <figure><img alt=""><figcaption></figcaption></figure>
-    <button class="lb-next" aria-label="Image suivante">›</button>
-  </dialog>
-
-  <script src="js/main.js" defer></script>
-  <script src="js/intro.js" defer></script>
 </body>
 </html>

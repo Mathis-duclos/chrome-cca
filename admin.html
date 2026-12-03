@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Administration - Chrome</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <h1>Administration des crises</h1>
+
+    <form id="login-form">
+        <h2>Connexion</h2>
+
+        <input type="email" id="email"
+               placeholder="Adresse email" required>
+
+        <input type="password" id="password"
+               placeholder="Mot de passe" required>
+
+        <button type="submit">Connexion</button>
+    </form>
+
+    <main id="dashboard" hidden>
+
+        <button id="logout">Déconnexion</button>
+
+        <h2>Gestion des crises</h2>
+
+        <form id="crise-form">
+
+            <input type="hidden" id="crise-id">
+
+            <label>Date et heure</label>
+            <input type="datetime-local"
+                   id="date_heure" required>
+
+            <label>Nature</label>
+            <input type="text" id="nature" required>
+
+            <label>Gravité</label>
+            <select id="gravite">
+                <option value="faible">Faible</option>
+                <option value="moyenne">Moyenne</option>
+                <option value="haute">Haute</option>
+            </select>
+
+            <label>Statut</label>
+            <select id="statut">
+                <option value="en cours">En cours</option>
+                <option value="résolu">Résolu</option>
+            </select>
+
+            <label>Résolution</label>
+            <textarea id="resolution"></textarea>
+
+            <button type="submit">Enregistrer</button>
+            <button type="reset">Annuler</button>
+
+        </form>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date / Heure</th>
+                        <th>Nature</th>
+                        <th>Gravité</th>
+                        <th>Statut</th>
+                        <th>Résolution</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="admin-list"></tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

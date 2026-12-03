@@ -48,7 +48,8 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand { display: flex; gap: 10px; align-items: center; color: var(--c-text); text-decoration: none; }
 .brand span { display: flex; flex-direction: column; line-height: 1.1; }
-.brand strong { font: 400 1.4rem var(--font-display); text-transform: lowercase; }
+.brand-picto { width: 34px; height: 34px; filter: drop-shadow(0 0 6px rgba(232,250,255,.35)); }
+.brand-logo { height: 28px; width: auto; margin-bottom: 3px; }
 .brand small { color: var(--c-muted); font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
 .nav { display: flex; gap: 24px; }
 .nav a { color: var(--c-text); text-decoration: none; font-weight: 500; }
@@ -82,7 +83,7 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .f-etoile { --src: url("../assets/formes/etoile.svg"); width: 46px; aspect-ratio: 1; }
 .f-moyen { --src: url("../assets/formes/tribal-moyen.svg"); width: min(40vw, 420px); aspect-ratio: 361 / 183; right: -60px; top: 40px; opacity: .14; }
 .f-petit { --src: url("../assets/formes/tribal-petit.svg"); width: 150px; aspect-ratio: 153 / 93; }
-@media (max-width: 760px) { #a-propos .f-petit { top: 4px !important; right: 16px !important; width: 70px; transform: none !important; } .f-hero { width: 90vw; right: -30%; top: auto; bottom: 2%; opacity: .25; } .f-eclat { display: none; } .f-moyen { opacity: .1; } }
+@media (max-width: 760px) { .f-hero { width: 90vw; right: -30%; top: auto; bottom: 2%; opacity: .25; } .f-eclat { display: none; } .f-moyen { opacity: .1; } }
 
 /* Sections */
 .section { padding: 90px 0; }
@@ -138,6 +139,14 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .about-solo { display: block; max-width: 760px; }
 .team { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .team li { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 10px; padding: 10px 14px; }
+
+/* Picto (étoile chrome) */
+.about-picto { position: absolute; right: 8%; top: 50%; width: clamp(140px, 18vw, 240px); height: auto; transform: translateY(-50%); filter: drop-shadow(0 0 30px rgba(232,250,255,.25)); pointer-events: none; animation: tourne 18s linear infinite; }
+@keyframes tourne { to { rotate: 360deg; } }
+@media (max-width: 760px) { .about-picto { top: 18px; right: 16px; width: 64px; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .about-picto { animation: none; } }
+.footer-brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.footer-brand img { height: 30px; width: auto; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--c-border); padding: 36px 0; color: var(--c-muted); font-size: .9rem; }

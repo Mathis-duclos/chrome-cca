@@ -137,7 +137,7 @@
       <div class="wrap">
         <p class="eyebrow">Centre de Contrôle Aurora / Odyssey IV</p>
         <h2>État des crises</h2>
-        <p class="section-lead">Les derniers incidents signalés à bord et leur résolution.</p>
+        <p class="section-lead">Les derniers incidents signalés à bord et leur résolution. <a href="#historique-crises">Voir l’historique</a></p>
         <div class="crises-container" tabindex="0" role="region" aria-label="Tableau des crises">
           <table class="crises-table">
             <thead>
@@ -227,6 +227,20 @@
           <p>Chrome est une composante de la cellule de communication du Centre de Contrôle Aurora (CCA). Notre mission : informer le grand public sur l'avancée de l'<em>Odyssey IV</em> et rendre l'exploration de Kepler-452c compréhensible par tous.</p>
           <p>Nous publions au rythme des transmissions. Quand l'<em>Odyssey IV</em> parle, on vous le dit.</p>
         </div>
+      </div>
+    </section>
+    <section id="historique-crises" class="section section-alt" aria-labelledby="historique-crises-titre">
+      <div class="wrap">
+        <h2 id="historique-crises-titre">Historique des crises</h2>
+        <div id="historique-crises-tableau" class="crises-container" tabindex="0" role="region" aria-label="Tableau des crises résolues" hidden>
+          <table class="crises-table">
+            <thead>
+              <tr><th scope="col">Date / Heure</th><th scope="col">Incident</th><th scope="col">Gravité</th><th scope="col">Statut</th><th scope="col">Résolution</th></tr>
+            </thead>
+            <tbody id="historique-crises-list"></tbody>
+          </table>
+        </div>
+        <p id="historique-crises-message" class="crises-message" role="status">Chargement de l’historique…</p>
       </div>
     </section>
   </main>

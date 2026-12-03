@@ -308,7 +308,7 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .nav a { font-size: .85rem; }
 .nav .nav-admin { border: 1px solid var(--c-border); padding: 8px 14px; border-radius: 6px; white-space: nowrap; }
 .nav .nav-admin:hover { background: var(--c-ice); color: var(--c-ink); }
-#crises { scroll-margin-top: 70px; }
+#crises, #historique-crises { scroll-margin-top: 70px; }
 .crises-container { border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-bg-alt); overflow-x: auto; }
 .crises-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
 .crises-table th, .crises-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--c-border); overflow-wrap: anywhere; }
@@ -316,7 +316,8 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .crises-table tbody tr:last-child td { border-bottom: 0; }
 .crises-table tbody tr:hover { background: rgba(232,250,255,.03); }
 .crises-table td:nth-child(2) { font-weight: 600; }
-#crises-message { color: var(--c-muted); font-size: .8rem; }
+#crises-message, .crises-message { color: var(--c-muted); font-size: .8rem; }
+.crises-message:empty { margin: 0; }
 [data-gravite="faible"], [data-statut="résolu"] { color: #87c9a6; }
 [data-gravite="moyenne"], [data-statut="en cours"] { color: #e7be78; }
 [data-gravite="haute"] { color: #f28787; }

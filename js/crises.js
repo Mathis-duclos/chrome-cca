@@ -1,23 +1,8 @@
-async function afficherCrises() {
-    const tbody = document.getElementById("crises-list");
-    const message = document.getElementById("crises-message");
-    const { data, error } = await supabaseClient
-        .from("crises")
-        .select("date_heure, nature, gravite, statut, resolution")
-        .order("date_heure", { ascending: false });
-
-    if (error) {
-        console.error(error);
-        message.textContent = "Impossible de charger les crises.";
-        return;
-    }
-
+function remplirTableauCrises(tbody, crises) {
     tbody.replaceChildren();
-    message.textContent = data.length ? "Source : Centre de Contrôle Aurora" : "Aucune crise signalée.";
-
     const labels = ["Date", "Incident", "Gravité", "Statut", "Résolution"];
 
-    data.forEach(crise => {
+    crises.forEach(crise => {
         const ligne = tbody.insertRow();
         const valeurs = [
             new Date(crise.date_heure).toLocaleString("fr-FR"),
@@ -35,6 +20,30 @@ async function afficherCrises() {
             if (index === 3) cellule.dataset.statut = crise.statut;
         });
     });
+}
+
+async function afficherCrises() {
+    const message = document.getElementById("crises-message");
+    const messageHistorique = document.getElementById("historique-crises-message");
+    const { data, error } = await supabaseClient
+        .from("crises")
+        .select("date_heure, nature, gravite, statut, resolution")
+        .order("date_heure", { ascending: false });
+
+    if (error) {
+        console.error(error);
+        message.textContent = "Impossible de charger les crises.";
+        messageHistorique.textContent = "Impossible de charger l’historique des crises.";
+        return;
+    }
+
+    remplirTableauCrises(document.getElementById("crises-list"), data);
+    message.textContent = data.length ? "Source : Centre de Contrôle Aurora" : "Aucune crise signalée.";
+
+    const crisesResolues = data.filter(crise => crise.statut?.trim().toLowerCase() === "résolu");
+    remplirTableauCrises(document.getElementById("historique-crises-list"), crisesResolues);
+    document.getElementById("historique-crises-tableau").hidden = !crisesResolues.length;
+    messageHistorique.textContent = crisesResolues.length ? "" : "Aucune crise résolue pour le moment.";
 }
 
 afficherCrises();

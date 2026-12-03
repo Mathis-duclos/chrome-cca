@@ -1,8 +1,7 @@
 /* ===== DA (Figma « DA », en cours) =====
    Fixé : palette #252525 / #F8F8F8 / #E8FAFF, Instrument Serif (titres + texte).
-   Provisoire : la typo display « Forte Zap Chrome » (fichier de police à fournir
-   dans assets/fonts/), le logo, et l'effet chrome CSS des grands titres. */
-@font-face { font-family: "Forte Zap"; src: url("../assets/fonts/forte-zap.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0072, U+0074-FFFF; /* version démo : les chiffres et le « s » minuscule sont filigranés, on les exclut */ }
+   Titre (h1) : Anthrope Sharp (@typealiens). Provisoire : le logo. */
+@font-face { font-family: "Anthrope Sharp"; src: url("../assets/fonts/anthrope-sharp.woff2") format("woff2"); font-display: swap; }
 :root {
   --c-ink: #252525;
   --c-paper: #F8F8F8;
@@ -18,7 +17,7 @@
   --c-border: rgba(232,250,255,.16);
   --chrome: linear-gradient(180deg, #ffffff 0%, #E8FAFF 28%, #8a9399 48%, #F8F8F8 52%, #c9d3d8 70%, #6d767b 100%);
 
-  --font-display: "Forte Zap", "Instrument Serif", serif;
+  --font-display: "Anthrope Sharp", "Instrument Serif", serif;
   --font-title: "Instrument Serif", Georgia, serif;
   --font-body: "Instrument Serif", Georgia, serif;
   --radius: 10px;
@@ -32,7 +31,7 @@ body { margin: 0; background: var(--c-bg); color: var(--c-text); font: 1.15rem/1
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--c-primary); }
 h1, h2, h3 { font-family: var(--font-title); font-weight: 400; line-height: 1.05; margin: 0 0 .5em; letter-spacing: -.01em; }
-h1 { font-family: var(--font-display); text-transform: uppercase; }
+h1 { font-family: var(--font-display); }
 h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); }
 h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); text-transform: uppercase; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }

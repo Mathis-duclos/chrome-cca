@@ -12,7 +12,7 @@ const boutonPublication = document.getElementById("signal-publication-toggle");
 const retourPublication = document.getElementById("signal-publication-retour");
 const bulletinsSignal = document.getElementById("signal-bulletins");
 const attenteBulletin = bulletinsSignal.firstElementChild;
-const brouillageSignal = document.getElementById("signal-brouillage");
+const messageConfidentiel = document.getElementById("signal-message-confidentiel");
 const titreSignal = document.getElementById("signal-titre");
 const messageSignal = document.getElementById("signal-message");
 const titreConfidentiel = titreSignal.textContent;
@@ -23,7 +23,7 @@ function afficherPublication() {
     const estPublique = publication === "public";
     const statut = estPublique ? "Public" : "Confidentiel";
     titreSignal.textContent = estPublique ? titrePublic : titreConfidentiel;
-    brouillageSignal.hidden = estPublique;
+    messageConfidentiel.hidden = estPublique;
     messageSignal.hidden = !estPublique;
     etiquette.textContent = statut;
     boutonPublication.textContent = statut;

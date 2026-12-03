@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Crousty — Cellule de communication du CCA</title>
+  <meta name="description" content="Suivez en direct la mission AURORA vers Kepler-452c avec la cellule de communication Team Crousty du Centre de Contrôle Aurora.">
+  <link rel="icon" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Accueil Team Crousty">
+        <img src="assets/img/logo.svg" alt="" width="36" height="36">
+        <span><strong>Team Crousty</strong><small>Centre de Contrôle Aurora</small></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Navigation principale">
+        <a href="#mission">Mission</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#a-propos">À propos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- HÉRO : mission AURORA -->
+    <section id="top" class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Mission AURORA · Odyssey IV · 2079</p>
+        <h1>Six astronautes en orbite autour de Kepler-452c.</h1>
+        <p class="lead">Après 18 mois de voyage, Odyssey IV a atteint sa destination. Depuis la Terre, le Centre de Contrôle Aurora vous fait vivre chaque transmission.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#galerie">Voir les premières images</a>
+          <a class="btn btn-ghost" href="#mission">Comprendre la mission</a>
+        </div>
+        <dl class="stats">
+          <div><dt>Distance</dt><dd>1 400 a.-l.</dd></div>
+          <div><dt>Équipage</dt><dd>6</dd></div>
+          <div><dt>Voyage</dt><dd>18 mois</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section id="mission" class="section">
+      <div class="wrap">
+        <h2>La mission</h2>
+        <div class="grid-3">
+          <article class="card"><h3>Découvrir</h3><p>Cartographier la zone Alpha et la vallée d'Aurelia depuis l'orbite.</p></article>
+          <article class="card"><h3>Comprendre</h3><p>Étudier les formations rocheuses stratifiées repérées lors du premier survol.</p></article>
+          <article class="card"><h3>Partager</h3><p>Relayer chaque transmission auprès du grand public, en toute transparence.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIE (EVT01-C) -->
+    <section id="galerie" class="section section-alt">
+      <div class="wrap">
+        <h2>Premières images de Kepler-452c</h2>
+        <p class="section-lead">Reçues le 3 décembre 2079 lors du premier survol basse altitude de la zone Alpha.</p>
+        <ul class="gallery" id="gallery">
+          <!-- Chaque visuel : image + légende (lieu, date, astronaute) -->
+          <li><figure>
+            <button class="thumb" data-full="assets/img/kepler-01.jpg"><img src="assets/img/kepler-01.jpg" alt="Vallée d'Aurelia vue depuis l'orbite" loading="lazy" width="800" height="600"></button>
+            <figcaption><strong>Vallée d'Aurelia</strong><span>Zone Alpha · 03/12/2079 · Cmdt Laurent</span></figcaption>
+          </figure></li>
+          <li><figure>
+            <button class="thumb" data-full="assets/img/kepler-02.jpg"><img src="assets/img/kepler-02.jpg" alt="Formations rocheuses stratifiées" loading="lazy" width="800" height="600"></button>
+            <figcaption><strong>Roches stratifiées</strong><span>Zone Alpha · 03/12/2079 · Dr Patel</span></figcaption>
+          </figure></li>
+          <li><figure>
+            <button class="thumb" data-full="assets/img/kepler-03.jpg"><img src="assets/img/kepler-03.jpg" alt="Horizon de Kepler-452c" loading="lazy" width="800" height="600"></button>
+            <figcaption><strong>Horizon</strong><span>Orbite basse · 03/12/2079 · Équipage Odyssey IV</span></figcaption>
+          </figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="a-propos" class="section">
+      <div class="wrap about">
+        <div>
+          <h2>À propos de la cellule</h2>
+          <p>Team Crousty est la cellule de communication du Centre de Contrôle Aurora. Notre rôle : traduire les données de la mission en informations claires, vérifiées et accessibles à tous.</p>
+          <p>Communiqués, visuels, vidéos et web : nous relayons chaque étape d'Odyssey IV en temps réel.</p>
+        </div>
+        <ul class="team" aria-label="Membres de la cellule">
+          <li>Eric Tran-Ky</li>
+          <li>Clémence Hauvel</li>
+          <li>Edouard Fort</li>
+          <li>Hélène Tea</li>
+          <li>Mathis Duclos</li>
+          <li>Thibaud von-Borowski</li>
+          <li>Lennon Theodore</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Team Crousty</strong> · Cellule de communication du Centre de Contrôle Aurora</p>
+      <p class="credits">Crédits : conception et réalisation par Team Crousty (Hackathon AURORA, MMI Bordeaux, 2026). Les images de Kepler-452c sont des créations de l'équipe. Mission fictive.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog id="lightbox" class="lightbox" aria-label="Image agrandie">
+    <button class="lb-close" aria-label="Fermer">×</button>
+    <button class="lb-prev" aria-label="Image précédente">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-next" aria-label="Image suivante">›</button>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

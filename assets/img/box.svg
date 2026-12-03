@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 221 63" width="221" height="63">
+  <!-- Box DA Chrome : rectangle + étoiles à quatre pointes aux coins (recréé d'après le Figma, frame 22:37) -->
+  <defs><path id="e" d="M10 0C10.55 7.1 12.9 9.75 20 10.43C12.9 11.1 10.55 13.75 10 20.86C9.45 13.75 7.1 11.1 0 10.43C7.1 9.75 9.45 7.1 10 0Z"/></defs>
+  <rect x="10" y="10.43" width="201" height="42" fill="#252525"/>
+  <use href="#e" x="0" y="0" fill="#252525"/>
+  <use href="#e" x="201" y="0" fill="#252525"/>
+  <use href="#e" x="0" y="42" fill="#252525"/>
+  <use href="#e" x="201" y="42" fill="#252525"/>
+</svg>

@@ -1,4 +1,4 @@
-# Team Crousty · Site de la cellule de communication du CCA
+# Chrome · Site de la cellule de communication du CCA
 
 Site du Hackathon AURORA (MMI Bordeaux, 3-4 décembre 2026).
 

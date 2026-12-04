@@ -67,3 +67,11 @@
 @media (max-width: 600px) {
   .crise-dementi { padding: 20px 16px; }
 }
+
+/* FAQ */
+.crise-faq { border-top: 1px solid var(--c-border); }
+.crise-faq details { border-bottom: 1px solid var(--c-border); }
+.crise-faq summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+.crise-faq p { margin: 0 0 8px; max-width: 700px; }
+.crise-faq .crise-date { margin-bottom: 16px; }
+.crise-faq a { color: var(--c-ice); }

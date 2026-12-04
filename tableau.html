@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau de bord · Mission AURORA — Chrome</title>
+  <meta name="description" content="Tableau de bord de la mission AURORA : chiffres clés, chronologie des transmissions depuis l'arrivée en orbite et schéma du secteur 7.">
+  <link rel="icon" type="image/png" href="assets/img/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tableau.css">
+</head>
+<body class="page-tableau">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Accueil Chrome">
+        <img class="brand-picto" src="assets/img/picto.png" alt="" width="34" height="34">
+        <img class="brand-logo" src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213">
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Navigation principale">
+        <a href="crise.html" class="nav-crise">Centre de crise</a>
+        <a href="tableau.html" aria-current="page">Tableau de bord</a>
+        <a href="index.html#mission">Mission</a>
+        <a href="decouverte.html">Découverte</a>
+        <a href="eva.html">EVA en direct</a>
+        <a href="eva.html#signal">Signal</a>
+        <a href="verif.html">Vrai ou faux</a>
+        <a href="index.html#crises">Crises</a>
+        <a href="index.html#actus">Actualités</a>
+        <a href="index.html#equipage">Équipage</a>
+        <a href="index.html#galerie">Galerie</a>
+        <a href="admin.html" class="nav-admin">Administration ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="tdb">
+    <div class="tdb-etat">
+      <div class="tdb-wrap">
+        <span class="tdb-voyant" aria-hidden="true"></span>
+        <strong>Mission AURORA</strong> · Odyssey IV en orbite autour de Kepler-452c ·
+        Suivi des transmissions depuis <span id="tdb-ecoule">—</span>
+      </div>
+    </div>
+
+    <div class="tdb-wrap">
+      <header class="tdb-tete">
+        <p class="tdb-surtitre">Centre de Contrôle Aurora · Tableau de bord</p>
+        <h1>La mission en un coup d'œil</h1>
+        <p>Les chiffres, les grandes étapes et le secteur 7, à partir des transmissions officielles de l'Odyssey IV.</p>
+      </header>
+
+      <!-- Chiffres clés -->
+      <section class="tdb-bloc" aria-labelledby="chiffres-titre">
+        <h2 id="chiffres-titre" class="tdb-h2"><span>01</span> Chiffres clés</h2>
+        <ul class="tdb-chiffres">
+          <li><b>1 400</b><span>années-lumière entre la Terre et Kepler-452c</span></li>
+          <li><b>18</b><span>mois de voyage jusqu'à l'orbite</span></li>
+          <li><b>6</b><span>astronautes à bord de l'Odyssey IV</span></li>
+          <li><b>340 m</b><span>longueur du vaisseau</span></li>
+          <li><b id="tdb-nb-transmissions">—</b><span>événements depuis l'arrivée en orbite</span></li>
+          <li><b>1</b><span>découverte scientifique majeure : une structure cristalline de 3,2 m</span></li>
+          <li><b>3 min 42 s</b><span>durée du signal capté dans le secteur 7</span></li>
+          <li><b>≈ 20 min</b><span>pour qu'un message arrive sur Terre</span></li>
+        </ul>
+      </section>
+
+      <div class="tdb-deux">
+        <!-- Chronologie -->
+        <section class="tdb-bloc" aria-labelledby="chrono-titre">
+          <h2 id="chrono-titre" class="tdb-h2"><span>02</span> Chronologie depuis l'arrivée en orbite</h2>
+          <div class="tdb-filtres" role="group" aria-label="Filtrer la chronologie">
+            <button type="button" data-filtre="tout" aria-pressed="true">Tout</button>
+            <button type="button" data-filtre="science" aria-pressed="false">Science</button>
+            <button type="button" data-filtre="technique" aria-pressed="false">Technique</button>
+            <button type="button" data-filtre="equipage" aria-pressed="false">Équipage</button>
+            <button type="button" data-filtre="medias" aria-pressed="false">Médias</button>
+          </div>
+          <p class="tdb-compte" id="tdb-compte" aria-live="polite"></p>
+          <!-- Rempli par js/tableau.js (tableau EVENEMENTS) -->
+          <ol class="tdb-chrono" id="tdb-chrono"></ol>
+        </section>
+
+        <!-- Secteur 7 -->
+        <section class="tdb-bloc" aria-labelledby="secteur-titre">
+          <h2 id="secteur-titre" class="tdb-h2"><span>03</span> Secteur 7, vallée d'Aurelia</h2>
+          <p class="tdb-note">Schéma non à l'échelle. Cliquez sur un point pour voir ce qui a été relevé.</p>
+          <div class="tdb-carte">
+            <svg viewBox="0 0 400 300" role="img" aria-labelledby="carte-titre">
+              <title id="carte-titre">Schéma du secteur 7 : le point d'approche de l'EVA et la structure cristalline, à environ 200 mètres</title>
+              <!-- quadrillage -->
+              <g class="grille-carte">
+                <path d="M0 60H400M0 120H400M0 180H400M0 240H400M80 0V300M160 0V300M240 0V300M320 0V300"/>
+              </g>
+              <!-- lignes de relief, juste décoratives -->
+              <path class="relief" d="M-10 70 C80 40 160 90 240 60 S360 30 410 50"/>
+              <path class="relief" d="M-10 260 C70 230 150 280 250 250 S360 220 410 240"/>
+              <!-- trajet EVA -->
+              <line class="trajet" x1="90" y1="200" x2="300" y2="120"/>
+              <text class="distance" x="185" y="148">≈ 200 m</text>
+            </svg>
+            <button type="button" class="point" data-point="approche" style="left:22.5%;top:66.6%" aria-pressed="false">
+              <span class="sr">Point d'approche de l'EVA</span>
+            </button>
+            <button type="button" class="point point-structure" data-point="structure" style="left:75%;top:40%" aria-pressed="true">
+              <span class="sr">Structure cristalline</span>
+            </button>
+            <span class="etiquette" style="left:22.5%;top:66.6%">Approche EVA</span>
+            <span class="etiquette" style="left:75%;top:40%">Structure</span>
+          </div>
+          <div class="tdb-info" id="tdb-info" aria-live="polite"></div>
+          <p class="tdb-note">Le signal du 3 décembre à 18:31 venait de la vallée d'Aurelia, secteur 7. La position exacte des points n'a pas été communiquée.</p>
+        </section>
+      </div>
+
+      <p class="tdb-fin">Pour aller plus loin : <a href="decouverte.html">Découverte</a> · <a href="eva.html">EVA en direct</a> · <a href="crise.html">Centre de crise</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-brand"><img src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213"><span>Composante de la cellule de communication du Centre de Contrôle Aurora</span></p>
+      <p class="credits">Crédits : conception et réalisation par Chrome (Eric Tran-Ky, Clémence Hauvel, Edouard Fort, Hélène Tea, Mathis Duclos, Thibaud von-Borowski, Lennon Theodore), Hackathon AURORA, MMI Bordeaux, 2026. Mission fictive.</p>
+    </div>
+  </footer>
+
+  <script src="js/navigation.js" defer></script>
+  <script src="js/tableau.js" defer></script>
+</body>
+</html>

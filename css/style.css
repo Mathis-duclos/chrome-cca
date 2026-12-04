@@ -441,3 +441,19 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .bandeau-crise strong { text-transform: uppercase; letter-spacing: .08em; }
 .bandeau-crise:hover span, .bandeau-crise:focus-visible span { text-decoration: underline; }
 .nav a.nav-crise { color: #ff8a8a; font-weight: 600; }
+
+/* Statut de l'équipage (js/equipage.js + data/equipage.json) */
+.crew-bilan { margin: 0 0 36px; padding: 24px 28px; background: #16261f; border: 1px solid #2f5a46; border-left: 5px solid #87e0a6; }
+.crew-bilan-titre { margin: 0 0 6px; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #87e0a6; }
+.crew-bilan-texte { margin: 0 0 14px; font-size: 1.5rem; font-weight: 600; color: var(--c-text); }
+.crew-bilan-texte span { display: block; margin-top: 2px; font-size: .85rem; font-weight: 400; color: var(--c-muted); }
+.crew-bilan-points { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 4px; }
+.crew-maj { margin: 0; font-size: .82rem; color: var(--c-muted); }
+.crew-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 16px; }
+.crew-card h3 { margin: 0 0 6px; }
+.crew-statut { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 8px !important; padding: 4px 12px; border-radius: 999px; background: #16261f; border: 1px solid #2f5a46; color: #c9f2d6 !important; font-size: .85rem; font-weight: 600; }
+.crew-statut::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #87e0a6; }
+.crew-statut[data-statut="eva"] { background: #2a2416; border-color: #5a4a2f; color: #f5ddb0 !important; }
+.crew-statut[data-statut="eva"]::before { background: #f2c46d; }
+.crew-signe { font-size: .85rem; }
+.crew-signe time { color: var(--c-text); font-weight: 600; }

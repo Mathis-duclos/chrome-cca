@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="mode-degrade">
+<body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <a class="bandeau-crise" href="crise.html">
@@ -23,8 +23,8 @@
   </a>
 
   <div id="communication-alert">
-    <span id="communication-status" role="status">⚠ TEMPÊTE SOLAIRE — S1GNAL PERTURBÉ // ERR_503</span>
-    <button id="toggle-communication" type="button">Rétablir les communications</button>
+    <span id="communication-status" role="status">● Communications opérationnelles</span>
+    <button id="toggle-communication" type="button">Activer le mode dégradé</button>
   </div>
 
   <header class="site-header">
@@ -191,13 +191,19 @@
       <div class="wrap">
         <h2>L'équipage d'Odyssey IV</h2>
         <p class="section-lead">Six astronautes retenus parmi 12 000 candidats, après cinq ans d'entraînement. Autant dire que la sélection était plus serrée que pour un concert complet.</p>
-        <div class="grid-3">
-          <article class="card crew-card"><p class="crew-role">Commandante de mission</p><h3>Cdt. E. Ripley</h3><p>20 ans d'expérience, 3 missions orbitales dirigées.</p></article>
-          <article class="card crew-card"><p class="crew-role">Chef scientifique</p><h3>Dr S. Patel</h3><p>Astrophysicien, spécialiste des exoplanètes.</p></article>
-          <article class="card crew-card"><p class="crew-role">Pilote EVA</p><h3>Lt. A. Laurent</h3><p>Expert en sorties extravéhiculaires et exploration de terrain.</p></article>
-          <article class="card crew-card"><p class="crew-role">Ingénieure de bord</p><h3>Spc. T. Wong</h3><p>Responsable des systèmes et des réparations.</p></article>
-          <article class="card crew-card"><p class="crew-role">Médecin de bord</p><h3>Dr E. Silva</h3><p>Spécialiste de la médecine spatiale longue durée.</p></article>
-          <article class="card crew-card"><p class="crew-role">Officier communications</p><h3>Spc. N. Davis</h3><p>Gère le lien entre Odyssey IV et la Terre.</p></article>
+        <div class="crew-bilan" id="equipage-bilan" hidden>
+          <p class="crew-bilan-titre">Des nouvelles de l'équipage</p>
+          <p class="crew-bilan-texte" id="equipage-bilan-texte"></p>
+          <ul class="crew-bilan-points">
+            <li id="equipage-contacts"></li>
+            <li id="equipage-dernier"></li>
+            <li>Un message met environ 20 minutes pour arriver sur Terre : les heures affichées sont celles des transmissions.</li>
+          </ul>
+          <p class="crew-maj">Mis à jour à chaque transmission · <span id="equipage-maj"></span></p>
+        </div>
+        <!-- Cartes générées depuis data/equipage.json (js/equipage.js) -->
+        <div class="grid-3" id="equipage-statut">
+          <p>Chargement du statut de l'équipage…</p>
         </div>
       </div>
     </section>
@@ -275,6 +281,7 @@
   <script src="js/supabase.js" defer></script>
   <script src="js/crises.js" defer></script>
   <script src="js/alerte.js" defer></script>
+  <script src="js/equipage.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/intro.js" defer></script>

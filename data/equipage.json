@@ -1,0 +1,70 @@
+{
+  "miseAJour": "2026-12-04T04:30",
+  "bilan": {
+    "texte": "L'équipage va bien.",
+    "date": "2026-12-03T16:31",
+    "source": "Rapport de fin de journée de l'Odyssey IV"
+  },
+  "membres": [
+    {
+      "id": "ripley",
+      "nom": "Cdt. E. Ripley",
+      "role": "Commandante de mission",
+      "presentation": "20 ans d'expérience, 3 missions orbitales dirigées.",
+      "photo": "assets/img/equipage/ripley.webp",
+      "statut": "a-bord",
+      "dernierContact": "2026-12-04T02:01",
+      "detail": "Message de la commandante au CCA."
+    },
+    {
+      "id": "patel",
+      "nom": "Dr S. Patel",
+      "role": "Chef scientifique",
+      "presentation": "Astrophysicien, spécialiste des exoplanètes.",
+      "photo": "assets/img/equipage/patel.webp",
+      "statut": "a-bord",
+      "dernierContact": "2026-12-03T19:46",
+      "detail": "Demande d'une EVA d'investigation vers le secteur 7."
+    },
+    {
+      "id": "laurent",
+      "nom": "Lt. A. Laurent",
+      "role": "Pilote EVA",
+      "presentation": "Expert en sorties extravéhiculaires et exploration de terrain.",
+      "photo": "assets/img/equipage/laurent.webp",
+      "statut": "eva",
+      "dernierContact": "2026-12-03T22:01",
+      "detail": "Transmission en direct depuis le secteur 7."
+    },
+    {
+      "id": "wong",
+      "nom": "Spc. T. Wong",
+      "role": "Ingénieure de bord",
+      "presentation": "Responsable des systèmes et des réparations.",
+      "photo": "assets/img/equipage/wong.webp",
+      "statut": "eva",
+      "dernierContact": "2026-12-03T22:01",
+      "detail": "Transmission en direct depuis le secteur 7."
+    },
+    {
+      "id": "silva",
+      "nom": "Dr E. Silva",
+      "role": "Médecin de bord",
+      "presentation": "Spécialiste de la médecine spatiale longue durée.",
+      "photo": "assets/img/equipage/silva.webp",
+      "statut": "a-bord",
+      "dernierContact": "2026-12-03T16:31",
+      "detail": "Rapport de fin de journée : « L'équipage va bien. »"
+    },
+    {
+      "id": "davis",
+      "nom": "Spc. N. Davis",
+      "role": "Officier communications",
+      "presentation": "Gère le lien entre Odyssey IV et la Terre.",
+      "photo": "assets/img/equipage/davis.webp",
+      "statut": "a-bord",
+      "dernierContact": "2026-12-03T16:31",
+      "detail": "Rapport de fin de journée : « L'équipage va bien. »"
+    }
+  ]
+}

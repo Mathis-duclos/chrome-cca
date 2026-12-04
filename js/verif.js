@@ -3,6 +3,15 @@
 
 const RUMEURS = [
   {
+    id: "video-a-bord",
+    rumeur: "Une vidéo montre une présence inconnue à bord de l'Odyssey IV.",
+    contexte: "Vidéo en circulation sur les réseaux sociaux.",
+    verdict: "faux",
+    explication: "Cette vidéo est un deepfake, c'est-à-dire un montage truqué. Elle ne provient ni de l'équipage ni du CCA. La seule découverte de la mission est une structure cristalline d'origine inconnue, dans le secteur 7 de Kepler-452c.",
+    source: "Alerte CCA du 4 décembre, 03:30, et démenti officiel du CCA, 03:40",
+    lien: "crise.html#dementi"
+  },
+  {
     id: "le-cca-cache-la-verite",
     rumeur: "Le CCA cache ce qui a vraiment été trouvé dans le secteur 7.",
     contexte: "Affirmation d'un compte complotiste, devenue virale sur les réseaux sociaux et reprise par plusieurs médias.",

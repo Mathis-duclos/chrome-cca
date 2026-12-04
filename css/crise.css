@@ -1,0 +1,69 @@
+/* Page Centre de crise : sobre, lisible, sans effets */
+.nav a[aria-current="page"] { text-decoration: underline; }
+
+.crise-wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.crise { padding-bottom: 80px; }
+
+/* Bandeau d'état */
+.crise-etat { background: #3a1414; border-bottom: 2px solid #ff6b6b; color: #ffd6d6; font-size: .9rem; padding: 10px 0; }
+.crise-etat strong { text-transform: uppercase; letter-spacing: .08em; color: #fff; }
+
+.crise-tete { padding: 36px 0 28px; border-bottom: 1px solid var(--c-border); }
+.crise-tete h1 { font: 700 clamp(1.8rem, 4vw, 2.4rem)/1.2 var(--font-title); text-transform: none; margin: 0 0 10px; }
+.crise-tete p { max-width: 680px; margin: 0; font-size: 1.05rem; color: var(--c-muted); }
+
+/* Deux colonnes : démenti et faits à gauche, rumeurs et images à droite */
+.crise-grille { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; padding-top: 32px; }
+.crise-cote { display: grid; gap: 20px; position: sticky; top: 90px; }
+
+.crise h2 { font: 700 1.3rem/1.25 var(--font-title); text-transform: none; margin: 0 0 14px; }
+.crise-section { padding-top: 44px; }
+.crise-date { font-size: .82rem; color: var(--c-muted); margin: 0 0 14px; }
+
+/* Démenti */
+.crise-dementi { padding: 26px; background: var(--c-paper); color: var(--c-ink); border-top: 6px solid #c62828; }
+.crise-label { margin: 0 0 6px; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #c62828; }
+.crise-dementi h2 { font-size: 1.6rem; margin-bottom: 6px; }
+.crise-dementi .crise-date { color: #555; }
+.crise-dementi ol { margin: 0 0 20px; padding-left: 20px; display: grid; gap: 12px; }
+.crise-dementi blockquote { margin: 0; padding: 12px 14px; background: #ececec; font-style: italic; }
+.crise-dementi cite { display: block; margin-top: 4px; font-style: normal; font-size: .85rem; color: #555; }
+
+/* Fil des faits vérifiés */
+.crise-fil { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--c-border); }
+.crise-fil li { position: relative; padding: 0 0 22px 22px; }
+.crise-fil li::before { content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--c-bg); border: 2px solid var(--c-muted); }
+.crise-fil li:first-child::before { background: #ff6b6b; border-color: #ff6b6b; }
+.crise-fil time { font-weight: 700; font-size: .92rem; }
+.crise-fil p { margin: 2px 0 4px; }
+.crise-fil span { font-size: .8rem; color: var(--c-muted); }
+
+/* Colonne de droite */
+.crise-bloc { padding: 18px; background: var(--c-bg-alt); border: 1px solid var(--c-border); }
+.crise-bloc h2 { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); margin-bottom: 12px; }
+.crise-liens { margin: 12px 0 0; font-size: .88rem; }
+.crise-bloc a { color: var(--c-ice); }
+
+.crise-rumeurs { list-style: none; margin: 0; padding: 0; }
+.crise-rumeurs li { display: grid; gap: 4px; justify-items: start; padding: 10px 0; border-bottom: 1px solid var(--c-border); }
+.crise-rumeurs li:first-child { padding-top: 0; }
+.crise-rumeurs a { color: var(--c-text); font-size: .92rem; }
+.crise-source { font-size: .78rem; color: var(--c-muted); }
+.crise-verdict { padding: 1px 8px; font-size: .72rem; font-weight: 700; text-transform: uppercase; color: #151515; border-radius: 3px; }
+.crise-verdict.faux { background: #ff6b6b; }
+.crise-verdict.trompeur { background: #f2c46d; }
+
+.crise-images { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.crise-images figure { margin: 0; }
+.crise-images img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.crise-images figcaption { margin-top: 4px; font-size: .75rem; color: var(--c-muted); line-height: 1.35; }
+
+.crise-liste-liens { margin: 0; padding-left: 18px; font-size: .92rem; }
+
+@media (max-width: 900px) {
+  .crise-grille { grid-template-columns: 1fr; }
+  .crise-cote { position: static; }
+}
+@media (max-width: 600px) {
+  .crise-dementi { padding: 20px 16px; }
+}

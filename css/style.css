@@ -305,7 +305,7 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 @media (prefers-reduced-motion: reduce) { .sweep, .ping, .blip, .crew-dots i.on, .live-dot::before { animation: none; } }
 
 .nav { align-items: center; gap: 16px; }
-.nav a { font-size: .85rem; }
+.nav a { font-size: .85rem; white-space: nowrap; }
 .nav .nav-admin { border: 1px solid var(--c-border); padding: 8px 14px; border-radius: 6px; white-space: nowrap; }
 .nav .nav-admin:hover { background: var(--c-ice); color: var(--c-ink); }
 #crises, #historique-crises { scroll-margin-top: 70px; }
@@ -321,7 +321,7 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 [data-gravite="faible"], [data-statut="résolu"] { color: #87c9a6; }
 [data-gravite="moyenne"], [data-statut="en cours"] { color: #e7be78; }
 [data-gravite="haute"] { color: #f28787; }
-@media (max-width: 1000px) {
+@media (max-width: 1280px) {
   .nav-toggle { display: block; }
   .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--c-bg-alt); border-bottom: 1px solid var(--c-border); }
   .nav.open { display: flex; }
@@ -435,3 +435,9 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
         animation: none;
     }
 }
+
+/* Bannière d'urgence (accueil) et lien Centre de crise du menu */
+.bandeau-crise { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 5%; background: #c62828; color: #fff; text-decoration: none; font-size: .95rem; }
+.bandeau-crise strong { text-transform: uppercase; letter-spacing: .08em; }
+.bandeau-crise:hover span, .bandeau-crise:focus-visible span { text-decoration: underline; }
+.nav a.nav-crise { color: #ff8a8a; font-weight: 600; }

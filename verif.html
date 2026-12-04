@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vrai ou faux · Mission AURORA — Chrome</title>
+  <meta name="description" content="Rumeurs sur la mission AURORA vérifiées à partir des transmissions officielles reçues par le Centre de Contrôle Aurora.">
+  <link rel="icon" type="image/png" href="assets/img/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/verif.css">
+</head>
+<body class="page-verif">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Accueil Chrome">
+        <img class="brand-picto" src="assets/img/picto.png" alt="" width="34" height="34">
+        <img class="brand-logo" src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213">
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Navigation principale">
+        <a href="index.html#mission">Mission</a>
+        <a href="decouverte.html">Découverte</a>
+        <a href="eva.html">EVA en direct</a>
+        <a href="eva.html#signal">Signal</a>
+        <a href="verif.html" aria-current="page">Vrai ou faux</a>
+        <a href="index.html#crises">Crises</a>
+        <a href="index.html#actus">Actualités</a>
+        <a href="index.html#equipage">Équipage</a>
+        <a href="index.html#galerie">Galerie</a>
+        <a href="admin.html" class="nav-admin">Administration ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="verif-wrap">
+      <p class="surtitre">Vérification · Mission AURORA</p>
+      <h1>Vrai ou faux ?</h1>
+      <p>Des rumeurs circulent sur la mission AURORA. Pour chaque rumeur, donnez votre avis puis regardez la réponse. Les réponses viennent uniquement des transmissions officielles reçues par le Centre de Contrôle Aurora (CCA).</p>
+      <ul class="legende">
+        <li><span class="tag vrai">Vrai</span> confirmé par les transmissions</li>
+        <li><span class="tag faux">Faux</span> contredit par les transmissions</li>
+        <li><span class="tag trompeur">Trompeur</span> part d'un fait réel mais en tire une mauvaise conclusion</li>
+      </ul>
+      <p class="verif-score">Score : <b id="verif-score">0</b> / <span id="verif-total">0</span></p>
+
+      <!-- Cartes générées depuis RUMEURS (js/verif.js) -->
+      <div class="grille" id="verif-liste"></div>
+
+      <p class="verif-fin">Pour suivre les faits : <a href="decouverte.html">Découverte</a> · <a href="eva.html">EVA en direct</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-brand"><img src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213"><span>Composante de la cellule de communication du Centre de Contrôle Aurora</span></p>
+      <p class="credits">Crédits : conception et réalisation par Chrome (Eric Tran-Ky, Clémence Hauvel, Edouard Fort, Hélène Tea, Mathis Duclos, Thibaud von-Borowski, Lennon Theodore), Hackathon AURORA, MMI Bordeaux, 2026. Mission fictive.</p>
+    </div>
+  </footer>
+
+  <script src="js/navigation.js" defer></script>
+  <script src="js/verif.js" defer></script>
+</body>
+</html>

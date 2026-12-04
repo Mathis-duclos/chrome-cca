@@ -1,0 +1,53 @@
+/* Page Vrai ou faux */
+.nav a[aria-current="page"] { color: var(--c-primary); text-decoration: underline; }
+
+.verif-wrap { max-width: 1000px; margin: 0 auto; padding: 48px 20px 80px; }
+.verif-wrap > p { max-width: 640px; }
+.verif-wrap h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1; margin: 0 0 18px; }
+.surtitre { margin: 0 0 10px; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--c-muted); }
+.verif-score { font-weight: 600; }
+
+/* Étiquettes de verdict */
+.tag { display: inline-block; min-width: 86px; padding: 2px 8px; border-radius: 3px; font: 400 .95rem/1.4 var(--font-display); text-transform: uppercase; text-align: center; color: #151515; background: var(--c-muted); }
+.tag.vrai, .vrai .tag { background: #87e0a6; }
+.tag.faux, .faux .tag { background: #ff6b6b; }
+.tag.trompeur, .trompeur .tag { background: #f2c46d; }
+
+.legende { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 8px; color: var(--c-muted); font-size: .92rem; }
+.legende .tag { margin-right: 10px; }
+
+/* Cartes */
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; margin-top: 28px; }
+.carte { display: flex; flex-direction: column; padding: 22px; background: var(--c-bg-alt); border: 1px solid var(--c-border); border-top: 4px solid var(--c-muted); border-radius: 6px; }
+.carte.ouverte.vrai { border-top-color: #87e0a6; }
+.carte.ouverte.faux { border-top-color: #ff6b6b; }
+.carte.ouverte.trompeur { border-top-color: #f2c46d; }
+
+.carte-haut { display: flex; justify-content: space-between; align-items: center; margin: 0 0 12px; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--c-muted); }
+.carte-haut .tag { visibility: hidden; }
+.ouverte .carte-haut .tag { visibility: visible; }
+
+.carte h2 { font: 600 1.25rem/1.35 var(--font-title); text-transform: none; margin: 0 0 12px; }
+.carte p { margin: 0 0 10px; }
+.petit { font-size: .85rem; color: var(--c-muted); }
+
+/* Boutons de réponse */
+.boutons { display: flex; gap: 8px; }
+.boutons button { flex: 1; padding: 8px 0; border: 1px solid var(--c-muted); border-radius: 4px; background: none; color: var(--c-text); font: 400 1rem var(--font-display); text-transform: uppercase; cursor: pointer; }
+.boutons button:hover:not(:disabled) { background: var(--c-surface); }
+.boutons button:disabled { opacity: .4; cursor: default; }
+.boutons button.choisi { opacity: 1; background: var(--c-ice); border-color: var(--c-ice); color: var(--c-ink); }
+
+/* Réponse */
+.reponse { margin-top: 8px; padding-top: 14px; border-top: 1px dashed var(--c-border); }
+.resultat { font-weight: 700; }
+.citation { padding-left: 12px; border-left: 2px solid var(--c-muted); font-style: italic; }
+.citation .petit { font-style: normal; }
+.partager { padding: 0; border: 0; background: none; color: var(--c-ice); font: 600 .85rem var(--font-body); text-decoration: underline; cursor: pointer; }
+.carte a, .verif-fin a { color: var(--c-ice); }
+
+.verif-fin { margin-top: 36px; }
+
+@media (max-width: 700px) {
+  .grille { grid-template-columns: 1fr; }
+}

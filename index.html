@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/decodeur.css">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -39,7 +40,7 @@
         <a href="tableau.html">Tableau de bord</a>
         <a href="#mission">Mission</a>
         <a href="decouverte.html">Découverte</a>
-        <a href="decodeur.html">Décodeur</a>
+        <a href="#decodeur">Décodeur</a>
         <a href="eva.html">EVA en direct</a>
         <a href="eva.html#signal">Signal</a>
         <a href="verif.html">Vrai ou faux</a>
@@ -146,6 +147,109 @@
     </section>
 
     
+    <!-- Décoder le signal du secteur 7 (EVT13-C) : js/decodeur.js -->
+    <section id="decodeur" class="section section-alt dcd" aria-labelledby="decodeur-titre">
+      <span class="forme f-moyen" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="dcd-tete">
+          <div>
+            <p class="eyebrow">Transmission du 4 décembre · 10:31 UTC · Secteur 07</p>
+            <h2 id="decodeur-titre">Décoder le signal</h2>
+            <p class="section-lead">La structure cristalline de la vallée d'Aurelia pulse désormais toutes les 4,7 secondes, et son signal contient une séquence qui se répète. Accordez-vous sur elle, isolez-la, puis lisez avec nous ce qu'elle contient.</p>
+          </div>
+          <figure class="dcd-carte">
+            <img src="assets/img/secteur7-focus.webp" alt="Plan du secteur 07, avec la source du signal au centre" width="1200" height="1129" loading="lazy">
+            <i aria-hidden="true"></i>
+            <figcaption>Source · secteur 07</figcaption>
+          </figure>
+        </div>
+
+        <div class="card dcd-console" id="dcd-console" data-etape="1">
+          <div class="dcd-barre">
+            <span>Cycle <b>4,7 s</b></span>
+            <span>Champ <b>× 10</b></span>
+            <span>Séquence <b>47 temps</b></span>
+            <span class="dcd-etat" id="dcd-etat" role="status">En attente d'accord</span>
+          </div>
+
+          <ol class="dcd-etapes" aria-label="Étapes du décodage">
+            <li class="is-active" aria-current="step"><span>01</span>Accorder</li>
+            <li><span>02</span>Isoler</li>
+            <li><span>03</span>Décoder</li>
+            <li><span>04</span>Lire</li>
+          </ol>
+
+          <div class="dcd-corps">
+            <div class="dcd-gauche">
+              <div class="dcd-ecran">
+                <canvas id="dcd-trace" role="img" aria-label="Signal reçu du secteur 07"></canvas>
+                <p class="dcd-ecran-info"><span>Signal reçu</span><span>Netteté <b id="dcd-nettete">0 %</b></span></p>
+              </div>
+
+              <!-- Étape 1 -->
+              <div class="dcd-commande" data-commande="1">
+                <h3>Trouvez la bonne période d'écoute</h3>
+                <p>Faites glisser le curseur jusqu'à ce que les impulsions ressortent nettement du bruit.</p>
+                <label class="dcd-reglage" for="dcd-periode">
+                  <span>1 s</span>
+                  <input class="dcd-range" id="dcd-periode" type="range" min="1" max="47" step="0.1" value="30" aria-describedby="dcd-aide">
+                  <span>47 s</span>
+                </label>
+                <p class="dcd-reglage" style="margin-top:12px;justify-content:start"><span>Période d'écoute</span><output id="dcd-valeur" for="dcd-periode">30,0 s</output></p>
+                <div class="dcd-net" aria-hidden="true"><i id="dcd-jauge"></i></div>
+                <p class="dcd-aide" id="dcd-aide">Indice : le cycle a été divisé par dix ce matin.</p>
+              </div>
+
+              <!-- Étape 2 -->
+              <div class="dcd-commande" data-commande="2" hidden>
+                <h3>Isoler ce qui se répète</h3>
+                <p>Chaque case est un temps de 4,7 s : allumée pour une impulsion, éteinte pour un silence. Les silences découpent le motif en groupes.</p>
+                <div class="dcd-bande" id="dcd-bande" aria-hidden="true"></div>
+                <ul class="dcd-nombres" id="dcd-nombres" aria-live="polite" style="margin-top:16px"></ul>
+                <button type="button" class="btn" id="dcd-isoler" style="margin-top:18px">Compter les impulsions</button>
+                <button type="button" class="btn" id="dcd-vers-3" style="margin-top:18px" hidden>Décoder la suite du signal</button>
+              </div>
+
+              <!-- Étape 3 et 4 -->
+              <div class="dcd-commande" data-commande="3" hidden>
+                <h3 id="dcd-titre-3">Le préambule : des nombres premiers</h3>
+                <p id="dcd-texte-3">2, 3, 5, 7, 11, 13. Ces nombres ne se divisent que par 1 et par eux-mêmes : une façon de dire « ceci n'est pas du bruit ». L'équipe du Dr Patel s'en sert comme clé pour lire la partie suivante du signal.</p>
+                <button type="button" class="btn" id="dcd-decoder">Lancer le décodage</button>
+                <button type="button" class="btn btn-ghost" id="dcd-rejouer" hidden>Recommencer</button>
+              </div>
+            </div>
+
+            <div class="dcd-droite">
+              <p class="dcd-journal-titre">Journal de décodage <span id="dcd-progression">0 / 6 lignes</span></p>
+              <ol class="dcd-message" id="dcd-message" aria-live="polite"></ol>
+              <div class="dcd-final" id="dcd-final" hidden>
+                <p><strong>Traduction provisoire.</strong> Elle est proposée par l'équipe scientifique de l'Odyssey IV et sera affinée à chaque nouveau cycle. Le sens de certains passages reste incertain.</p>
+                <p>« Quelque chose a répondu. Et c'est à vous de décider ce que l'humanité dit en retour. Répondez. » <strong>Cdt. E. Ripley</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dcd-nova">
+          <div>
+            <h3>Ce qui est mesuré</h3>
+            <ul>
+              <li>Le cycle de la structure est passé de 47 s à 4,7 s à 10:31 UTC.</li>
+              <li>Son champ électromagnétique a été multiplié par dix.</li>
+              <li>Le signal contient une séquence structurée de 47 temps qui se répète.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Ce qui reste une hypothèse</h3>
+            <ul>
+              <li>La lecture du préambule et la traduction sont des interprétations de l'équipe scientifique, en cours de vérification.</li>
+              <li>L'origine de la structure reste inconnue. Le protocole NOVA s'applique : aucune conclusion n'est tirée à ce stade.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="crises" class="section">
       <div class="wrap">
         <p class="eyebrow">Centre de Contrôle Aurora / Odyssey IV</p>
@@ -287,6 +391,7 @@
   <script src="js/navigation.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/intro.js" defer></script>
+  <script src="js/decodeur.js" defer></script>
   <script src="js/communication.js" defer></script>
 </body>
 </html>

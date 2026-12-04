@@ -1,269 +1,236 @@
-// Décodeur du message du secteur 7 (EVT13-C).
+// Section « Décoder le signal » de la page d'accueil (EVT13-C).
 // Faits transmis : cycle passé de 47 s à 4,7 s, champ électromagnétique × 10,
-// séquence structurée qui se répète. Le découpage en temps ci-dessous est
-// une représentation pédagogique de l'analyse (protocole NOVA : hypothèse).
+// séquence structurée qui se répète. Le découpage en temps, la lecture du
+// préambule et la traduction sont présentés comme des hypothèses (protocole NOVA).
 
-const GROUPES = [2, 3, 5, 7, 11, 13];   // impulsions par groupe
-const TEMPS = 4.7;                       // secondes par temps
+(() => {
+  const console_ = document.getElementById("dcd-console");
+  if (!console_) return;
 
-// Motif de 47 temps : chaque groupe d'impulsions est suivi d'un silence.
-const MOTIF = GROUPES.flatMap(n => [...Array(n).fill(1), 0]);   // 41 + 6 = 47
+  const CIBLE = 4.7;                         // période réelle, en secondes
+  const GROUPES = [2, 3, 5, 7, 11, 13];
+  const MOTIF = GROUPES.flatMap(n => [...Array(n).fill(1), 0]);   // 41 impulsions + 6 silences = 47 temps
 
-const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const $ = id => document.getElementById(id);
+  // Traduction provisoire, ligne par ligne, avec l'indice de confiance de l'équipe
+  const MESSAGE = [
+    ["Nous sommes ceux qui veillent sur la vallée.", 94],
+    ["Notre peuple est né ici, quand la rivière coulait encore.", 88],
+    ["Quand l'eau s'est retirée, nous avons choisi la pierre et la lumière pour durer.", 71],
+    ["Nous comptons le temps en battements. À chaque battement, nous sommes moins nombreux.", 66],
+    ["Vous êtes venus à deux. Vous avez marché jusqu'à nous. Nous vous avons entendus.", 91],
+    ["Nous ne voulons pas être les derniers à nous souvenir. Dites-nous qui vous êtes.", 83]
+  ];
+  const GLYPHES = "▖▗▘▙▚▛▜▝▞▟◆◇○●◐◑◒◓░▒▓";
 
-// Prépare un canvas à la bonne résolution et renvoie son contexte et sa taille
-function prepare(toile) {
-  const l = toile.clientWidth, h = toile.clientHeight, r = window.devicePixelRatio || 1;
-  if (toile.width !== Math.round(l * r) || toile.height !== Math.round(h * r)) {
-    toile.width = Math.round(l * r); toile.height = Math.round(h * r);
-  }
+  const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+  const toile = $("dcd-trace");
   const ctx = toile.getContext("2d");
-  ctx.setTransform(r, 0, 0, r, 0, 0);
-  ctx.clearRect(0, 0, l, h);
-  return { ctx, l, h };
-}
+  const curseur = $("dcd-periode");
 
-/* ---------- Ouverture : la courbe du signal (maquette Figma) ---------- */
-const onde = $("dco-onde");
-let phase = 0;
+  let etape = 1;
+  let periode = Number(curseur.value);
+  let nettete = 0;
+  let verrouille = false;
 
-function dessineOnde() {
-  const { ctx, l, h } = prepare(onde);
-  const bascule = l * 0.82;                 // moment du changement de cycle
-  const lent = Math.max(l / 13, 60);        // longueur d'onde avant
-  const rapide = lent / 6;                  // après : bien plus serré
-  const milieu = h * 0.5;
+  const brouille = n => Array.from({ length: n }, () => (Math.random() < .18 ? " " : GLYPHES[Math.floor(Math.random() * GLYPHES.length)])).join("");
 
-  const trace = () => {
-    ctx.beginPath();
-    let angle = 0;
-    for (let x = 0; x <= l; x += 1.5) {
-      const apres = Math.min(Math.max((x - bascule) / 40, 0), 1);   // transition douce
-      const periode = lent + (rapide - lent) * apres;
-      angle += (2 * Math.PI * 1.5) / periode;
-      const amp = h * (0.26 + 0.12 * apres);
-      const y = milieu + Math.sin(angle - phase * (1 + 5 * apres)) * amp;
-      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-  };
+  /* ---------- Étapes ---------- */
+  const ETATS = { 1: "En attente d'accord", 2: "Signal verrouillé · 4,7 s", 3: "Préambule identifié", 4: "Message décodé" };
+  function allerA(n) {
+    etape = n;
+    console_.dataset.etape = n;
+    $("dcd-etat").textContent = ETATS[n];
+    console_.querySelectorAll(".dcd-etapes li").forEach((li, i) => {
+      li.classList.toggle("is-active", i + 1 === n);
+      li.classList.toggle("is-fait", i + 1 < n);
+      if (i + 1 === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
+    console_.querySelectorAll("[data-commande]").forEach(c => {
+      const k = Number(c.dataset.commande);
+      c.hidden = !(k === n || (k === 3 && n === 4));
+    });
+  }
 
-  ctx.lineJoin = "round";
-  ctx.strokeStyle = "rgba(232,250,255,.22)"; ctx.lineWidth = 12; trace(); ctx.stroke();
-  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; trace(); ctx.stroke();
+  /* ---------- Étape 1 : accorder ---------- */
+  function lisCurseur() {
+    const avant = periode;
+    periode = Number(curseur.value);
+    // Un glissé rapide peut sauter la zone de 4,7 s : on verrouille aussi si on la traverse
+    const traverse = (avant - CIBLE) * (periode - CIBLE) < 0;
+    // Netteté : maximale à 4,7 s, décroît vite en échelle logarithmique
+    const ecart = Math.abs(Math.log(periode / CIBLE));
+    nettete = Math.max(0, Math.exp(-ecart * ecart * 9));
+    const pct = Math.round(nettete * 100);
+    $("dcd-valeur").textContent = periode.toFixed(1).replace(".", ",") + " s";
+    $("dcd-nettete").textContent = pct + " %";
+    $("dcd-jauge").style.width = pct + "%";
+    curseur.style.setProperty("--p", ((periode - 1) / 46) * 100 + "%");
+    if (!verrouille && (Math.abs(periode - CIBLE) <= 0.25 || traverse)) verrouille_();
+  }
 
-  ctx.strokeStyle = "rgba(248,248,248,.6)";
-  ctx.lineWidth = 1.5;
-  ctx.setLineDash([6, 6]);
-  ctx.beginPath(); ctx.moveTo(bascule, 0); ctx.lineTo(bascule, h); ctx.stroke();
-  ctx.setLineDash([]);
-}
+  function verrouille_() {
+    verrouille = true;
+    curseur.value = CIBLE;
+    periode = CIBLE; nettete = 1;
+    $("dcd-valeur").textContent = "4,7 s";
+    $("dcd-nettete").textContent = "100 %";
+    $("dcd-jauge").style.width = "100%";
+    curseur.style.setProperty("--p", ((CIBLE - 1) / 46) * 100 + "%");
+    curseur.disabled = true;
+    setTimeout(() => allerA(2), calme ? 0 : 700);
+  }
+  curseur.addEventListener("input", lisCurseur);
 
-/* ---------- Étape 1 : comparer les deux rythmes ---------- */
-const FENETRE = 94;   // secondes
-let tLecture = 0;     // tête de lecture, en secondes dans la fenêtre
+  /* ---------- Étape 2 : isoler ---------- */
+  const bande = $("dcd-bande");
+  const nombres = $("dcd-nombres");
+  function prepareBande() {
+    bande.innerHTML = MOTIF.map(b => `<i class="${b ? "is-on" : ""}"></i>`).join("");
+    nombres.innerHTML = GROUPES.map(n => `<li>${n}</li>`).join("");
+  }
 
-function dessineRythme(toile, impulsions) {
-  const { ctx, l, h } = prepare(toile);
-  const x = s => (s / FENETRE) * l;
-  const base = h - 14;
+  $("dcd-isoler").addEventListener("click", () => {
+    $("dcd-isoler").disabled = true;
+    const cases = bande.children;
+    let i = 0, groupe = 0;
+    const pas = () => {
+      if (i >= MOTIF.length) { $("dcd-isoler").hidden = true; $("dcd-vers-3").hidden = false; $("dcd-vers-3").focus(); return; }
+      if (MOTIF[i]) cases[i].classList.add("is-lu");
+      else { nombres.children[groupe].classList.add("is-lu"); groupe++; }
+      i++;
+      calme ? pas() : setTimeout(pas, MOTIF[i - 1] ? 45 : 260);
+    };
+    pas();
+  });
+  $("dcd-vers-3").addEventListener("click", () => { allerA(3); $("dcd-decoder").focus(); });
 
-  // Graduations toutes les 4,7 s
-  ctx.strokeStyle = "#1d2022"; ctx.lineWidth = 1;
-  for (let s = 0; s <= FENETRE; s += TEMPS) { ctx.beginPath(); ctx.moveTo(x(s), 6); ctx.lineTo(x(s), base); ctx.stroke(); }
-  ctx.strokeStyle = "#5c6468"; ctx.beginPath(); ctx.moveTo(0, base); ctx.lineTo(l, base); ctx.stroke();
+  /* ---------- Étapes 3 et 4 : décoder, lire ---------- */
+  const liste = $("dcd-message");
+  function prepareMessage() {
+    liste.innerHTML = MESSAGE.map(([t]) => `<li><span class="dcd-texte" aria-hidden="true">${brouille(t.length)}</span><span class="dcd-confiance"></span></li>`).join("");
+    $("dcd-progression").textContent = "0 / 6 lignes";
+  }
 
-  // Impulsions : pics étroits, plus lumineux une fois passés par la tête de lecture
-  impulsions.forEach(s => {
-    const passe = calme || s <= tLecture;
-    ctx.strokeStyle = passe ? "#E8FAFF" : "#3a4246";
-    ctx.lineWidth = passe ? 3 : 2;
-    if (passe) { ctx.shadowColor = "rgba(232,250,255,.8)"; ctx.shadowBlur = 10; }
-    ctx.beginPath(); ctx.moveTo(x(s), base); ctx.lineTo(x(s), 10); ctx.stroke();
-    ctx.shadowBlur = 0;
+  // Les lignes encore brouillées scintillent doucement
+  let scintille = setInterval(() => {
+    if (calme) return;
+    liste.querySelectorAll("li:not(.is-lu):not(.is-en-cours) .dcd-texte").forEach(el => { el.textContent = brouille(el.textContent.length); });
+  }, 900);
+
+  function decodeLigne(k) {
+    return new Promise(fin => {
+      const li = liste.children[k];
+      const [texte, confiance] = MESSAGE[k];
+      const zone = li.querySelector(".dcd-texte");
+      li.classList.add("is-en-cours");
+      const termine = () => {
+        li.classList.remove("is-en-cours");
+        li.classList.add("is-lu");
+        zone.textContent = `« ${texte} »`;
+        zone.removeAttribute("aria-hidden");
+        li.querySelector(".dcd-confiance").innerHTML = `Confiance de la traduction : <b>${confiance} %</b>`;
+        $("dcd-progression").textContent = `${k + 1} / 6 lignes`;
+        fin();
+      };
+      if (calme) { termine(); return; }
+      let fixes = 0;
+      const t = setInterval(() => {
+        fixes += Math.ceil(texte.length / 22);
+        zone.textContent = texte.slice(0, fixes) + brouille(Math.max(0, texte.length - fixes));
+        if (fixes >= texte.length) { clearInterval(t); setTimeout(termine, 120); }
+      }, 45);
+    });
+  }
+
+  $("dcd-decoder").addEventListener("click", async () => {
+    $("dcd-decoder").disabled = true;
+    $("dcd-titre-3").textContent = "Décodage en cours…";
+    // Sur mobile, le journal est sous les commandes : on l'amène à l'écran
+    if (window.innerWidth <= 900) document.querySelector(".dcd-droite").scrollIntoView({ behavior: calme ? "auto" : "smooth", block: "start" });
+    for (let k = 0; k < MESSAGE.length; k++) await decodeLigne(k);
+    clearInterval(scintille);
+    allerA(4);
+    $("dcd-titre-3").textContent = "Le message parle de leur peuple";
+    $("dcd-texte-3").textContent = "Une fois le préambule passé, la séquence a pu être lue ligne par ligne. Voici la traduction provisoire de l'équipe scientifique. Elle sera affinée à chaque nouveau cycle de 4,7 s.";
+    $("dcd-decoder").hidden = true;
+    $("dcd-rejouer").hidden = false;
+    $("dcd-final").hidden = false;
   });
 
-  ctx.fillStyle = "#8b9499";
-  ctx.font = "11px ui-monospace, Consolas, monospace";
-  ctx.textAlign = "left"; ctx.fillText("0 s", 0, h - 1);
-  ctx.textAlign = "right"; ctx.fillText("94 s", l, h - 1);
-
-  if (!calme) {
-    ctx.strokeStyle = "rgba(248,248,248,.5)"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(x(tLecture), 0); ctx.lineTo(x(tLecture), base); ctx.stroke();
-  }
-}
-
-const IMPULSIONS_AVANT = [2, 49];
-const IMPULSIONS_APRES = MOTIF.slice(0, 20).map((b, i) => b ? 2 + i * TEMPS : null).filter(v => v !== null);
-
-function dessineEtape1() {
-  dessineRythme($("dco-avant"), IMPULSIONS_AVANT);
-  dessineRythme($("dco-apres"), IMPULSIONS_APRES);
-}
-
-/* ---------- Animation partagée ---------- */
-let dernier = performance.now();
-function boucle(maintenant) {
-  const dt = (maintenant - dernier) / 1000;
-  dernier = maintenant;
-  phase += dt * 1.2;
-  tLecture = (tLecture + dt * 10) % FENETRE;   // lecture accélérée × 10
-  dessineOnde();
-  if (etape === 1) dessineEtape1();
-  requestAnimationFrame(boucle);
-}
-
-/* ---------- Navigation entre les étapes ---------- */
-let etape = 1;
-function allerA(n) {
-  etape = n;
-  document.querySelectorAll(".dco-panneau").forEach(p => { p.hidden = Number(p.dataset.panneau) !== n; });
-  document.querySelectorAll(".dco-etapes li").forEach(li => {
-    const k = Number(li.dataset.etape);
-    li.classList.toggle("is-active", k === n);
-    li.classList.toggle("is-fait", k < n);
-    if (k === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+  $("dcd-rejouer").addEventListener("click", () => {
+    verrouille = false;
+    curseur.disabled = false;
+    curseur.value = 30;
+    $("dcd-isoler").disabled = false; $("dcd-isoler").hidden = false; $("dcd-vers-3").hidden = true;
+    $("dcd-decoder").disabled = false; $("dcd-decoder").hidden = false; $("dcd-rejouer").hidden = true;
+    $("dcd-final").hidden = true;
+    $("dcd-titre-3").textContent = "Le préambule : des nombres premiers";
+    $("dcd-texte-3").textContent = "2, 3, 5, 7, 11, 13. Ces nombres ne se divisent que par 1 et par eux-mêmes : une façon de dire « ceci n'est pas du bruit ». L'équipe du Dr Patel s'en sert comme clé pour lire la partie suivante du signal.";
+    clearInterval(scintille);
+    scintille = setInterval(() => {
+      if (calme) return;
+      liste.querySelectorAll("li:not(.is-lu):not(.is-en-cours) .dcd-texte").forEach(el => { el.textContent = brouille(el.textContent.length); });
+    }, 900);
+    prepareBande(); prepareMessage(); lisCurseur(); allerA(1);
+    curseur.focus();
   });
-  $("dco-jauge").style.width = `${n * 25}%`;
-  const panneau = document.querySelector(`[data-panneau="${n}"]`);
-  panneau.querySelector("h3").setAttribute("tabindex", "-1");
-  panneau.querySelector("h3").focus({ preventScroll: true });
-  document.querySelector(".dco-etapes").scrollIntoView({ behavior: calme ? "auto" : "smooth", block: "start" });
-  if (n === 1) dessineEtape1();
-}
-document.querySelectorAll("[data-suivant]").forEach(b => b.addEventListener("click", () => allerA(Number(b.dataset.suivant))));
 
-/* ---------- Étape 2 : chercher la répétition ---------- */
-const bande = $("dco-bande");
-const ENREGISTREMENT = [...MOTIF, ...MOTIF, ...MOTIF];   // trois répétitions captées
+  /* ---------- Oscilloscope ---------- */
+  const FENETRE = 30;   // secondes visibles
+  let t0 = performance.now();
 
-function construitBande() {
-  bande.innerHTML = "";
-  const ligne2 = document.createElement("div");
-  ligne2.className = "dco-bande";
-  ligne2.id = "dco-bande-decalee";
-  ligne2.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < 47; i++) {
-    const a = document.createElement("i");
-    a.className = "dco-temps" + (ENREGISTREMENT[i] ? " is-on" : "");
-    bande.appendChild(a);
-    const b = document.createElement("i");
-    b.className = "dco-temps";
-    ligne2.appendChild(b);
+  // Signal réel : une impulsion au début de chaque temps allumé du motif
+  function vrai(t) {
+    const k = Math.floor(t / CIBLE);
+    if (!MOTIF[((k % 47) + 47) % 47]) return 0;
+    const ph = t - k * CIBLE;
+    return Math.exp(-(ph * ph) / 0.05);
   }
-  bande.after(ligne2);
-}
-
-function afficheDecalage(k) {
-  const cases = $("dco-bande-decalee").children;
-  let accords = 0;
-  for (let i = 0; i < 47; i++) {
-    const v = ENREGISTREMENT[i + k];
-    cases[i].className = "dco-temps" + (v ? " is-on" : "");
-    if (v === ENREGISTREMENT[i]) accords++;
+  // Ce qu'on entend avec une mauvaise période : le signal se mélange au bruit
+  function bruit(t) {
+    return 0.35 * Math.sin(t * 7.1) * Math.sin(t * 2.3 + 1) + 0.25 * Math.sin(t * 13.7 + 2) + 0.2 * Math.sin(t * 31 + Math.sin(t));
   }
-  const pct = Math.round((accords / 47) * 100);
-  $("dco-scan-texte").innerHTML = `Décalage testé : <b>${k}</b> temps · concordance : <b>${pct} %</b>`;
-  return pct;
-}
 
-$("dco-scanner").addEventListener("click", () => {
-  const bouton = $("dco-scanner");
-  bouton.disabled = true;
-  let k = 1;
-  const fin = () => {
-    afficheDecalage(47);
-    document.querySelectorAll(".dco-bande .dco-temps").forEach(c => c.classList.add("is-motif"));
-    $("dco-scan-texte").innerHTML = `Concordance parfaite à <b>47 temps</b> · le motif dure 47 × 4,7 s = <b>220,9 s</b>, soit environ 3 min 41 s`;
-    bouton.hidden = true;
-    $("dco-vers-3").hidden = false;
-    $("dco-vers-3").focus();
-  };
-  if (calme) { fin(); return; }
-  const pas = () => {
-    afficheDecalage(k);
-    if (k >= 47) { fin(); return; }
-    k++;
-    setTimeout(pas, k > 40 ? 160 : 55);
-  };
-  pas();
-});
+  function dessine(maintenant) {
+    const l = toile.clientWidth, h = toile.clientHeight, r = window.devicePixelRatio || 1;
+    if (toile.width !== Math.round(l * r) || toile.height !== Math.round(h * r)) { toile.width = Math.round(l * r); toile.height = Math.round(h * r); }
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+    ctx.clearRect(0, 0, l, h);
 
-/* ---------- Étape 3 : compter les groupes ---------- */
-let comptes = 0;
-function construitGroupes() {
-  const zone = $("dco-groupes");
-  zone.innerHTML = "";
-  comptes = 0;
-  $("dco-nb-comptes").textContent = "0";
-  GROUPES.forEach((n, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "dco-groupe";
-    b.setAttribute("aria-label", `Groupe ${i + 1} : compter ses impulsions`);
-    b.innerHTML = `<span class="dco-points">${"<i></i>".repeat(n)}</span><b></b><span>groupe ${i + 1}</span>`;
-    b.addEventListener("click", () => compte(b, n, i));
-    zone.appendChild(b);
-  });
-}
+    // Quadrillage
+    ctx.strokeStyle = "#1b1e20"; ctx.lineWidth = 1;
+    for (let x = 0; x <= l; x += l / 10) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y <= h; y += h / 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(l, y); ctx.stroke(); }
 
-function compte(b, n, i) {
-  if (b.classList.contains("is-compte")) return;
-  b.classList.add("is-compte");
-  b.querySelector("b").textContent = n;
-  b.setAttribute("aria-label", `Groupe ${i + 1} : ${n} impulsions`);
-  comptes++;
-  $("dco-nb-comptes").textContent = comptes;
-  if (comptes === GROUPES.length) {
-    $("dco-tout-compter").hidden = true;
-    $("dco-vers-4").hidden = false;
+    const temps = calme ? 0 : (maintenant - t0) / 1000;
+    const base = h * 0.78, amp = h * 0.56;
+    const n = nettete;
+    // Avec une période d'écoute fausse, les impulsions sont étalées et décalées
+    const etire = CIBLE / periode;
+
+    const trace = () => {
+      ctx.beginPath();
+      for (let px = 0; px <= l; px += 2) {
+        const t = temps + (px / l) * FENETRE - FENETRE;
+        const v = n * vrai(t) + (1 - n) * (0.45 * vrai(t * etire) + bruit(t) * 0.8);
+        const y = base - v * amp;
+        px === 0 ? ctx.moveTo(px, y) : ctx.lineTo(px, y);
+      }
+    };
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = `rgba(232,250,255,${0.08 + 0.2 * n})`; ctx.lineWidth = 8; trace(); ctx.stroke();
+    ctx.strokeStyle = n > .95 ? "#ffffff" : "#b9c2c6"; ctx.lineWidth = 2; trace(); ctx.stroke();
+
+    if (!calme) requestAnimationFrame(dessine);
   }
-}
 
-$("dco-tout-compter").addEventListener("click", () => {
-  document.querySelectorAll(".dco-groupe").forEach((b, i) => setTimeout(() => compte(b, GROUPES[i], i), calme ? 0 : i * 180));
-});
-
-/* ---------- Étape 4 : interpréter ---------- */
-const RETOURS = {
-  hasard: "Peu probable : les écarts entre les valeurs ne varient pas au hasard, et le motif se répète à l'identique depuis 10:31 UTC.",
-  fibonacci: "Bonne intuition, mais non : dans ce type de suite, 5 + 7 donnerait 12, or le groupe suivant compte 11 impulsions.",
-  premiers: "C'est l'hypothèse retenue par l'équipe scientifique : chaque valeur ne se divise que par 1 et par elle-même."
-};
-
-document.querySelectorAll(".dco-choix button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".dco-choix button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  $("dco-retour").textContent = RETOURS[b.dataset.reponse];
-  if (b.dataset.reponse === "premiers") {
-    b.classList.add("is-juste");
-    $("dco-revelation").hidden = false;
-    $("dco-revelation").scrollIntoView({ behavior: calme ? "auto" : "smooth", block: "start" });
-  }
-}));
-
-$("dco-recommencer").addEventListener("click", () => {
-  $("dco-revelation").hidden = true;
-  $("dco-retour").textContent = "";
-  document.querySelectorAll(".dco-choix button").forEach(x => { x.setAttribute("aria-pressed", "false"); x.classList.remove("is-juste"); });
-  $("dco-bande-decalee").remove();
-  construitBande();
-  $("dco-scan-texte").textContent = "Décalage testé : 0 temps";
-  $("dco-scanner").hidden = false; $("dco-scanner").disabled = false;
-  $("dco-vers-3").hidden = true;
-  construitGroupes();
-  $("dco-tout-compter").hidden = false;
-  $("dco-vers-4").hidden = true;
+  /* ---------- Démarrage ---------- */
+  prepareBande();
+  prepareMessage();
+  lisCurseur();
   allerA(1);
-});
-
-/* ---------- Démarrage ---------- */
-construitBande();
-construitGroupes();
-dessineOnde();
-dessineEtape1();
-if (calme) {
-  window.addEventListener("resize", () => { dessineOnde(); if (etape === 1) dessineEtape1(); });
-} else {
-  requestAnimationFrame(boucle);
-}
+  requestAnimationFrame(dessine);
+  if (calme) window.addEventListener("resize", () => requestAnimationFrame(dessine));
+  curseur.addEventListener("input", () => { if (calme) requestAnimationFrame(dessine); });
+})();

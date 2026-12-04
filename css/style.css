@@ -457,3 +457,8 @@ h3 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-h
 .crew-statut[data-statut="eva"]::before { background: #f2c46d; }
 .crew-signe { font-size: .85rem; }
 .crew-signe time { color: var(--c-text); font-weight: 600; }
+
+/* En-tête : le menu s'est allongé, le logo ne doit plus être écrasé */
+.site-header .header-inner { max-width: 1440px; gap: 24px; }
+.site-header .brand { flex: none; }
+@media (min-width: 1281px) { .site-header .nav { gap: 14px; font-size: .9rem; } }

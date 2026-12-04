@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Décodeur du signal — Chrome</title>
+  <meta name="description" content="Suivez pas à pas le décodage de la séquence répétée détectée dans le signal de la structure cristalline du secteur 7, vallée d'Aurelia.">
+  <link rel="icon" type="image/png" href="assets/img/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/decodeur.css">
+</head>
+<body class="page-decodeur">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Accueil Chrome">
+        <img class="brand-picto" src="assets/img/picto.png" alt="" width="34" height="34">
+        <img class="brand-logo" src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213">
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Navigation principale">
+        <a href="crise.html" class="nav-crise">Centre de crise</a>
+        <a href="tableau.html">Tableau de bord</a>
+        <a href="index.html#mission">Mission</a>
+        <a href="decouverte.html">Découverte</a>
+        <a href="decodeur.html" aria-current="page">Décodeur</a>
+        <a href="eva.html">EVA en direct</a>
+        <a href="eva.html#signal">Signal</a>
+        <a href="verif.html">Vrai ou faux</a>
+        <a href="index.html#crises">Crises</a>
+        <a href="index.html#actus">Actualités</a>
+        <a href="index.html#equipage">Équipage</a>
+        <a href="index.html#galerie">Galerie</a>
+        <a href="admin.html" class="nav-admin">Administration ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- Ouverture : reprise de la maquette Figma « V1 focus secteur 07 » -->
+    <section class="dco-hero" aria-labelledby="dco-titre">
+      <div class="dco-carte">
+        <img src="assets/img/secteur7-focus.webp" alt="Plan du secteur 07 de la vallée d'Aurelia : environ 15 km de large et 12 km de long, entre les secteurs 06 et 08. La source du signal se trouve au centre, entre un ancien lit de rivière, des rochers et des cratères." width="1200" height="1129">
+        <i class="dco-source" aria-hidden="true"></i>
+      </div>
+
+      <div class="dco-onde">
+        <div class="dco-reperes">
+          <p><b>10:31 UTC</b><span>changement de cycle</span></p>
+          <p class="dco-repere-milieu"><b>47 s → 4,7 s</b><span>pulsation dix fois plus rapide</span></p>
+          <p class="dco-repere-fin"><b>× 10</b><span>champ électromagnétique</span></p>
+        </div>
+        <canvas id="dco-onde" class="dco-onde-toile" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="dco-wrap dco-titres">
+        <div>
+          <p class="dco-badge"><i aria-hidden="true"></i>Décodeur</p>
+          <h1 id="dco-titre">décoder le secteur 07</h1>
+          <p class="dco-sous">Depuis 10:31 UTC, la structure cristalline pulse toutes les 4,7 secondes. Son signal contient une séquence qui se répète. Suivez son décodage en quatre étapes.</p>
+        </div>
+        <p class="dco-statut"><b>Séquence structurée</b><span>Analyse en cours à bord de l'Odyssey IV</span></p>
+      </div>
+    </section>
+
+    <!-- Décodeur interactif -->
+    <section class="dco-wrap dco-outil" aria-labelledby="dco-outil-titre">
+      <h2 id="dco-outil-titre" class="dco-h2">le décodage, étape par étape</h2>
+
+      <ol class="dco-etapes" aria-label="Progression du décodage">
+        <li data-etape="1" class="is-active"><span>01</span>Capter</li>
+        <li data-etape="2"><span>02</span>Isoler</li>
+        <li data-etape="3"><span>03</span>Compter</li>
+        <li data-etape="4"><span>04</span>Interpréter</li>
+      </ol>
+      <div class="dco-jauge" aria-hidden="true"><i id="dco-jauge"></i></div>
+
+      <!-- Étape 1 -->
+      <article class="dco-panneau" data-panneau="1">
+        <header>
+          <p class="dco-label">Étape 01 · Capter</p>
+          <h3>Le rythme a changé</h3>
+          <p>Jusqu'à ce matin, la structure émettait une lumière toutes les 47 secondes. À 10:31 UTC, le cycle est passé à 4,7 secondes, et le champ électromagnétique a été multiplié par dix. Comparez les deux rythmes sur la même fenêtre de 94 secondes.</p>
+        </header>
+        <figure class="dco-compare">
+          <div>
+            <p class="dco-ligne-titre">Avant · 1 impulsion toutes les 47 s</p>
+            <canvas id="dco-avant" class="dco-trace" role="img" aria-label="Deux impulsions sur 94 secondes, une toutes les 47 secondes"></canvas>
+          </div>
+          <div>
+            <p class="dco-ligne-titre">Depuis 10:31 UTC · 1 impulsion toutes les 4,7 s</p>
+            <canvas id="dco-apres" class="dco-trace" role="img" aria-label="Vingt temps de 4,7 secondes sur 94 secondes, certains avec impulsion, d'autres silencieux"></canvas>
+          </div>
+          <figcaption>Regardez bien la deuxième ligne : certains temps restent éteints. Ces silences ne tombent pas au hasard.</figcaption>
+        </figure>
+        <button type="button" class="dco-btn" data-suivant="2">Isoler la séquence</button>
+      </article>
+
+      <!-- Étape 2 -->
+      <article class="dco-panneau" data-panneau="2" hidden>
+        <header>
+          <p class="dco-label">Étape 02 · Isoler</p>
+          <h3>Trouver ce qui se répète</h3>
+          <p>On note chaque temps de 4,7 s : allumé (une impulsion) ou éteint (un silence). Puis on compare l'enregistrement avec lui-même, décalé temps par temps, jusqu'à ce que les deux se superposent parfaitement.</p>
+        </header>
+        <div class="dco-scan">
+          <div id="dco-bande" class="dco-bande" role="img" aria-label="Suite des temps relevés, allumés ou éteints"></div>
+          <p class="dco-scan-info" aria-live="polite"><span id="dco-scan-texte">Décalage testé : 0 temps</span></p>
+        </div>
+        <button type="button" class="dco-btn" id="dco-scanner">Lancer la recherche</button>
+        <button type="button" class="dco-btn" data-suivant="3" hidden id="dco-vers-3">Compter les impulsions</button>
+      </article>
+
+      <!-- Étape 3 -->
+      <article class="dco-panneau" data-panneau="3" hidden>
+        <header>
+          <p class="dco-label">Étape 03 · Compter</p>
+          <h3>Six groupes, séparés par des silences</h3>
+          <p>Le motif répété fait 47 temps. Les silences le découpent en six groupes d'impulsions. Touchez chaque groupe pour compter ses impulsions.</p>
+        </header>
+        <div id="dco-groupes" class="dco-groupes"></div>
+        <p class="dco-compte" aria-live="polite">Groupes comptés : <b id="dco-nb-comptes">0</b> / 6</p>
+        <button type="button" class="dco-btn dco-btn-ghost" id="dco-tout-compter">Tout compter d'un coup</button>
+        <button type="button" class="dco-btn" data-suivant="4" hidden id="dco-vers-4">Interpréter la suite</button>
+      </article>
+
+      <!-- Étape 4 -->
+      <article class="dco-panneau" data-panneau="4" hidden>
+        <header>
+          <p class="dco-label">Étape 04 · Interpréter</p>
+          <h3>Que voyez-vous dans cette suite ?</h3>
+          <p class="dco-suite-chiffres" aria-label="2, 3, 5, 7, 11, 13">2 · 3 · 5 · 7 · 11 · 13</p>
+        </header>
+        <div class="dco-choix" role="group" aria-label="Votre hypothèse">
+          <button type="button" data-reponse="hasard">Des valeurs au hasard</button>
+          <button type="button" data-reponse="premiers">Les nombres premiers</button>
+          <button type="button" data-reponse="fibonacci">Une suite qui s'ajoute à elle-même</button>
+        </div>
+        <p id="dco-retour" class="dco-retour" aria-live="polite"></p>
+
+        <div id="dco-revelation" class="dco-revelation" hidden>
+          <p class="dco-label">Message décodé · hypothèse de travail n° 1</p>
+          <p class="dco-grand">les six premiers nombres premiers</p>
+          <p>2, 3, 5, 7, 11, 13 : des nombres qui ne se divisent que par 1 et par eux-mêmes. Et le compte tombe juste : <b>41 impulsions + 6 silences = 47 temps</b>, le nombre de secondes de l'ancien cycle. Répété toutes les 47 × 4,7 s, soit environ <b>3 min 41 s</b>, presque exactement la durée du tout premier signal capté hier soir (3 min 42 s).</p>
+
+          <div class="dco-nova">
+            <div>
+              <p class="dco-label">Ce qui est mesuré</p>
+              <ul>
+                <li>Le cycle est passé de 47 s à 4,7 s à 10:31 UTC.</li>
+                <li>Le champ électromagnétique a été multiplié par dix.</li>
+                <li>Le signal contient une séquence de 47 temps qui se répète.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="dco-label">Ce qui reste une hypothèse</p>
+              <ul>
+                <li>La lecture « nombres premiers » est une interprétation de l'équipe scientifique, en cours de vérification.</li>
+                <li>L'origine de la séquence reste inconnue. Aucun processus naturel connu ne l'explique à ce stade, ce qui ne permet pas de conclure.</li>
+                <li>Il s'agit d'un phénomène naturel inexpliqué, étudié dans le cadre du protocole NOVA.</li>
+              </ul>
+            </div>
+          </div>
+
+          <blockquote class="dco-citation">
+            <p>« Quelque chose a répondu. Et c'est à vous de décider ce que l'humanité dit en retour. »</p>
+            <cite>Cdt. E. Ripley, Odyssey IV, 10:31 UTC</cite>
+          </blockquote>
+          <button type="button" class="dco-btn dco-btn-ghost" id="dco-recommencer">Recommencer le décodage</button>
+        </div>
+      </article>
+
+      <p class="dco-note">Outil pédagogique conçu par Chrome d'après les éléments transmis par l'Odyssey IV. Le découpage en temps et les courbes illustrent la méthode d'analyse : les données brutes n'ont pas encore été publiées.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-brand"><img src="assets/img/logo-chrome.png" alt="Chrome" width="640" height="213"><span>Composante de la cellule de communication du Centre de Contrôle Aurora</span></p>
+      <p class="credits">Crédits : conception et réalisation par Chrome (Eric Tran-Ky, Clémence Hauvel, Edouard Fort, Hélène Tea, Mathis Duclos, Thibaud von-Borowski, Lennon Theodore), Hackathon AURORA, MMI Bordeaux, 2026. Mission fictive.</p>
+    </div>
+  </footer>
+
+  <script src="js/navigation.js" defer></script>
+  <script src="js/decodeur.js" defer></script>
+</body>
+</html>
